@@ -530,6 +530,40 @@
 			<expression>end of Interval[@T00:00:00.000, @T23:59:59.599]</expression>
 			<output>@T23:59:59.599</output>
 		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#end -->
+		<!-- The open null high boundary examples are 2.0 behaviour: 1.5.3 says "if the high value of the interval is null, the result is null". -->
+		<test name="EndOfClosedInterval" version="1.0">
+			<capability code="interval-operators" />
+			<expression>end of Interval[1, 5]</expression>
+			<output>5</output>
+		</test>
+		<test name="EndOfOpenHighInterval" version="1.0">
+			<capability code="interval-operators" />
+			<expression>end of Interval[1, 5)</expression>
+			<output>4</output>
+		</test>
+		<test name="EndOfClosedNullHighInterval" version="1.0">
+			<capability code="interval-operators" />
+			<expression>end of Interval[1, null]</expression>
+			<output>2147483647</output>
+		</test>
+		<test name="EndOfNullInterval" version="1.0">
+			<capability code="interval-operators" />
+			<expression>end of (null as Interval&lt;Integer&gt;)</expression>
+			<output>null</output>
+		</test>
+		<test name="EndOfOpenNullHighInterval" version="2.0">
+			<capability code="interval-operators" />
+			<capability code="uncertainty-intervals" />
+			<expression>end of Interval[1, null)</expression>
+			<output>Interval[1, 2147483647]</output>
+		</test>
+		<test name="EndOfOpenNullHighOpenLowInterval" version="2.0">
+			<capability code="interval-operators" />
+			<capability code="uncertainty-intervals" />
+			<expression>end of Interval(1, null)</expression>
+			<output>Interval[2, 2147483647]</output>
+		</test>
 	</group>
 	<group name="Ends" version="1.0">
 		<capability code="interval-operators"/>
@@ -1971,6 +2005,40 @@
 			<capability code="interval-operators"/>
 			<expression>start of Interval[@T00:00:00.000, @T23:59:59.599]</expression>
 			<output>@T00:00:00.000</output>
+		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#start -->
+		<!-- The open null low boundary examples are 2.0 behaviour: 1.5.3 says "if the low value of the interval is null, the result is null". -->
+		<test name="StartOfClosedInterval" version="1.0">
+			<capability code="interval-operators" />
+			<expression>start of Interval[1, 5]</expression>
+			<output>1</output>
+		</test>
+		<test name="StartOfOpenLowInterval" version="1.0">
+			<capability code="interval-operators" />
+			<expression>start of Interval(1, 5]</expression>
+			<output>2</output>
+		</test>
+		<test name="StartOfClosedNullLowInterval" version="1.0">
+			<capability code="interval-operators" />
+			<expression>start of Interval[null, 5]</expression>
+			<output>-2147483648</output>
+		</test>
+		<test name="StartOfNullInterval" version="1.0">
+			<capability code="interval-operators" />
+			<expression>start of (null as Interval&lt;Integer&gt;)</expression>
+			<output>null</output>
+		</test>
+		<test name="StartOfOpenNullLowInterval" version="2.0">
+			<capability code="interval-operators" />
+			<capability code="uncertainty-intervals" />
+			<expression>start of Interval(null, 5]</expression>
+			<output>Interval[-2147483648, 5]</output>
+		</test>
+		<test name="StartOfOpenNullLowOpenHighInterval" version="2.0">
+			<capability code="interval-operators" />
+			<capability code="uncertainty-intervals" />
+			<expression>start of Interval(null, 5)</expression>
+			<output>Interval[-2147483648, 4]</output>
 		</test>
 	</group>
 	<group name="Starts" version="1.0">

@@ -327,6 +327,18 @@
 			<expression>{ 1, 3, 5, 7, null } except { 1, 3, null }</expression>
 			<output>{ 5, 7 }</output>
 		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#except-1 -->
+		<!-- except all is new in 2.0. -->
+		<test name="ExceptAll" version="2.0">
+			<capability code="list-operators" />
+			<expression>{ 1, 3, 3, 5, 7 } except all { 1, 3 }</expression>
+			<output>{ 3, 5, 7 }</output>
+		</test>
+		<test name="ExceptAllOrdered" version="2.0">
+			<capability code="list-operators" />
+			<expression>{ 7, 5, 3, 3, 1 } except all ordered { 1, 3 }</expression>
+			<output>{ 7, 5, 3 }</output>
+		</test>
 	</group>
 	<group name="Exists" version="1.0">
 		<capability code="list-operators" />
@@ -569,6 +581,13 @@
 			<expression>{'s', 'a', 'm'} includes null as List&lt;String&gt;</expression>
 			<output>null</output>
 		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#includes-1 -->
+		<!-- 2.0 states the null rules for the list-singleton overload; 1.5.3 names this example IsNull. -->
+		<test name="IncludesNullIsTrue" version="2.0">
+			<capability code="list-operators" />
+			<expression>{ 1, 3, 5, null } includes null</expression>
+			<output>true</output>
+		</test>
 	</group>
 	<group name="IncludedIn" version="1.0">
 		<capability code="list-operators" />
@@ -626,6 +645,13 @@
 			<capability code="list-operators" />
 			<expression>{'s', 'a', 'm'} included in null as List&lt;String&gt;</expression>
 			<output>null</output>
+		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#included-in-1 -->
+		<!-- 1.5.3 says the singleton overload "will return null if the first argument is null"; 2.0 changed this. -->
+		<test name="NullIncludedInIsTrue" version="2.0">
+			<capability code="list-operators" />
+			<expression>null included in { 1, 3, 5, null }</expression>
+			<output>true</output>
 		</test>
 	</group>
 	<group name="Indexer" version="1.0">
@@ -748,6 +774,18 @@
 			<!-- null elements are considered equal for the intersection; per CQL spec "Intersect" (https://cql.hl7.org/09-b-cqlreference.html#intersect-1) -->
 			<expression>{ null, 1, 3, 5 } intersect { null, 3, 5, 7 }</expression>
 			<output>{ null, 3, 5 }</output>
+		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#intersect-1 -->
+		<!-- intersect all is new in 2.0. -->
+		<test name="IntersectAll" version="2.0">
+			<capability code="list-operators" />
+			<expression>{ 1, 3, 3, 5 } intersect all { 3, 5, 7 }</expression>
+			<output>{ 3, 3, 5 }</output>
+		</test>
+		<test name="IntersectAllOrdered" version="2.0">
+			<capability code="list-operators" />
+			<expression>{ 5, 3, 3, 1 } intersect all ordered { 3, 5, 7 }</expression>
+			<output>{ 5, 3, 3 }</output>
 		</test>
 	</group>
 	<group name="Last" version="1.0">
@@ -1223,6 +1261,13 @@
 			<capability code="list-operators" />
 			<expression>{'s', 'u', 'n'} properly included in null as List&lt;String&gt;</expression>
 			<output>null</output>
+		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#properly-included-in-1 -->
+		<!-- The 2.0 example; 1.5.3 uses { 1, 3, 5 } and names it IsAlsoTrue. -->
+		<test name="ProperlyIncludedInIsAlsoTrue" version="2.0">
+			<capability code="list-operators" />
+			<expression>null properly included in { 1, 3, 5, null }</expression>
+			<output>true</output>
 		</test>
 	</group>
 	<group name="SingletonFrom" version="1.0">
