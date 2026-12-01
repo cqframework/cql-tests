@@ -274,6 +274,12 @@
 			<expression>Matches(' \n\t', '\\s+')</expression>
 			<output>true</output>
 		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#matches -->
+		<test name="MatchesFalse" version="1.0">
+			<capability code="string-operators" />
+			<expression>Matches('1,2three', '^\\w+$')</expression>
+			<output>false</output>
+		</test>
 	</group>
 	<group name="MatchesFull" version="2.0" reference="https://cql.hl7.org/09-b-cqlreference.html#matchesfull">
 		<!-- MatchesFull was introduced in CQL 2.0 with trial-use status -->
