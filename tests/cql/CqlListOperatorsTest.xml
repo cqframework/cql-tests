@@ -365,6 +365,12 @@
 			<expression>Exists(null)</expression>
 			<output>false</output>
 		</test>
+		<test name="ExistsListWithNullAndNonNull" version="1.0">
+			<capability code="list-operators" />
+			<!-- exists returns true if the list contains any non-null elements: https://cql.hl7.org/09-b-cqlreference.html#exists -->
+			<expression>exists { 7, null, 11 }</expression>
+			<output>true</output>
+		</test>
 	</group>
 	<group name="Flatten" version="1.0">
 		<capability code="list-operators" />
