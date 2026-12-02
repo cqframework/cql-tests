@@ -812,6 +812,18 @@
 			</expression>
 			<output>true</output>
 		</test>
+		<test name="DateInOpenStartInterval" version="1.0">
+			<capability code="interval-operators"/>
+			<!-- for an open boundary only the boundary itself is excluded: https://cql.hl7.org/09-b-cqlreference.html#in -->
+			<expression>@2026-01-02 in Interval(@2026-01-01, @2026-01-10)</expression>
+			<output>true</output>
+		</test>
+		<test name="DateTimeInOpenStartInterval" version="1.0">
+			<capability code="interval-operators"/>
+			<!-- for an open boundary only the boundary itself is excluded: https://cql.hl7.org/09-b-cqlreference.html#in -->
+			<expression>@2026-01-01T00:00:00.001 in Interval(@2026-01-01T00:00:00.000, @2026-01-02T00:00:00.000)</expression>
+			<output>true</output>
+		</test>
 	</group>
 	<group name="Includes" version="1.0">
 		<capability code="interval-operators"/>

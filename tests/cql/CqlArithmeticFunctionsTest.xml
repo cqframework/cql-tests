@@ -104,6 +104,18 @@
 			<expression>5.5'cm' + 2'cm2'</expression>
 			<output>null</output>
 		</test>
+		<test name="AddDecimalExact" version="1.0">
+			<capability code="arithmetic-operators"/>
+			<!-- Decimal supports at least 28 digits of precision, so decimal addition is exact here: https://cql.hl7.org/09-b-cqlreference.html#decimal-1 -->
+			<expression>0.1 + 0.2 = 0.3</expression>
+			<output>true</output>
+		</test>
+		<test name="AddQuantityDecimalExact" version="1.0">
+			<capability code="arithmetic-operators"/>
+			<!-- the Quantity value is a Decimal: https://cql.hl7.org/09-b-cqlreference.html#quantity -->
+			<expression>0.1 'mg' + 0.2 'mg' = 0.3 'mg'</expression>
+			<output>true</output>
+		</test>
 	</group>
 	<group name="Ceiling" version="1.0">
 		<capability code="precision-operators-for-decimal-and-date-time-types"/>
