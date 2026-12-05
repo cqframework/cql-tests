@@ -94,6 +94,12 @@
 			<expression>(maximum Integer) + 1</expression>
 			<output>null</output>
 		</test>
+		<test name="AddLongOverflow" version="1.5">
+			<capability code="system.long"/>
+			<!-- arithmetic overflow yields null per https://cql.hl7.org/09-b-cqlreference.html#add -->
+			<expression>(maximum Long) + 1L</expression>
+			<output>null</output>
+		</test>
 		<test name="AddLongAndInteger" version="1.5">
 			<capability code="system.long"/>
 			<expression>25L + 5</expression>
@@ -677,6 +683,18 @@
 			<expression>(maximum Integer) * 2</expression>
 			<output>null</output>
 		</test>
+		<test name="MultiplyLongOverflow" version="1.5">
+			<capability code="system.long"/>
+			<!-- arithmetic overflow yields null per https://cql.hl7.org/09-b-cqlreference.html#multiply -->
+			<expression>(maximum Long) * 2L</expression>
+			<output>null</output>
+		</test>
+		<test name="MultiplyMinLongByNeg1Overflow" version="1.5">
+			<capability code="system.long"/>
+			<!-- -(minimum Long) cannot be represented, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#multiply -->
+			<expression>(minimum Long) * -1L</expression>
+			<output>null</output>
+		</test>
 	</group>
 	<group name="Negate" version="1.0">
 		<capability code="arithmetic-operators"/>
@@ -895,6 +913,22 @@
 			<expression>2L^3L</expression>
 			<output>8L</output>
 		</test>
+		<test name="PowerIntegerOverflow" version="1.0" versionTo="1.5.3">
+			<!-- 2^31 cannot be represented as an Integer, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#power. Limited to 1.5.3: the 2.0 Reference gives Integer and Long power a Decimal result. -->
+			<expression>2^31</expression>
+			<output>null</output>
+		</test>
+		<test name="PowerNegativeIntegerAtMinimum" version="1.0" versionTo="1.5.3">
+			<!-- (-2)^31 is minimum Integer, so it can be represented. Limited to 1.5.3, as above. -->
+			<expression>(-2)^31</expression>
+			<output>-2147483648</output>
+		</test>
+		<test name="PowerLongOverflow" version="1.5" versionTo="1.5.3">
+			<capability code="system.long"/>
+			<!-- 2^64 cannot be represented as a Long, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#power. Limited to 1.5.3, as above. -->
+			<expression>2L^64L</expression>
+			<output>null</output>
+		</test>
 		<test name="Power2DTo4D" version="1.0">
 			<expression>2.0^4.0</expression>
 			<output>16.0</output>
@@ -992,6 +1026,12 @@
 		<test name="SubtractIntegerOverflow" version="1.0">
 			<!-- arithmetic overflow yields null per https://cql.hl7.org/09-b-cqlreference.html#subtract -->
 			<expression>(minimum Integer) - 1</expression>
+			<output>null</output>
+		</test>
+		<test name="SubtractLongOverflow" version="1.5">
+			<capability code="system.long"/>
+			<!-- arithmetic overflow yields null per https://cql.hl7.org/09-b-cqlreference.html#subtract -->
+			<expression>(minimum Long) - 1L</expression>
 			<output>null</output>
 		</test>
 		<test name="SubtractQuantityInvalidDimension" version="1.0">
@@ -1225,6 +1265,17 @@
 		<test name="TruncatedDivide10By0DQuantity" version="1.0">
 			<capability code="ucum-unit-conversion-support"/>
 			<expression>10.0 'g' div 0.0 'g'</expression>
+			<output>null</output>
+		</test>
+		<test name="TruncatedDivideMinIntegerByNeg1Overflow" version="1.0">
+			<!-- -(minimum Integer) cannot be represented, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#truncated-divide -->
+			<expression>(minimum Integer) div -1</expression>
+			<output>null</output>
+		</test>
+		<test name="TruncatedDivideMinLongByNeg1Overflow" version="1.5">
+			<capability code="system.long"/>
+			<!-- -(minimum Long) cannot be represented, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#truncated-divide -->
+			<expression>(minimum Long) div -1L</expression>
 			<output>null</output>
 		</test>
 	</group>
