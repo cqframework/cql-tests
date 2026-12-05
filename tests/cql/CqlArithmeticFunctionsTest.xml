@@ -856,6 +856,22 @@
 			<expression>predecessor of @T00:00:00.000</expression>
 			<output>null</output>
 		</test>
+		<test name="PredecessorUnderflowInteger" version="1.0">
+			<!-- The argument is already the minimum value for the type, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#predecessor -->
+			<expression>predecessor of (minimum Integer)</expression>
+			<output>null</output>
+		</test>
+		<test name="PredecessorUnderflowLong" version="1.5">
+			<capability code="system.long"/>
+			<!-- The argument is already the minimum value for the type, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#predecessor -->
+			<expression>predecessor of (minimum Long)</expression>
+			<output>null</output>
+		</test>
+		<test name="PredecessorUnderflowDecimal" version="1.4">
+			<!-- The argument is already the minimum value for the type, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#predecessor -->
+			<expression>predecessor of (minimum Decimal)</expression>
+			<output>null</output>
+		</test>
 	</group>
 	<group name="Power" version="1.0">
 		<capability code="arithmetic-operators"/>
@@ -1091,6 +1107,22 @@
 		</test>
 		<test name="SuccessorOverflowT" version="1.0">
 			<expression>successor of @T23:59:59.999</expression>
+			<output>null</output>
+		</test>
+		<test name="SuccessorOverflowInteger" version="1.0">
+			<!-- The argument is already the maximum value for the type, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#successor -->
+			<expression>successor of (maximum Integer)</expression>
+			<output>null</output>
+		</test>
+		<test name="SuccessorOverflowLong" version="1.5">
+			<capability code="system.long"/>
+			<!-- The argument is already the maximum value for the type, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#successor -->
+			<expression>successor of (maximum Long)</expression>
+			<output>null</output>
+		</test>
+		<test name="SuccessorOverflowDecimal" version="1.4">
+			<!-- The argument is already the maximum value for the type, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#successor -->
+			<expression>successor of (maximum Decimal)</expression>
 			<output>null</output>
 		</test>
 	</group>
