@@ -441,6 +441,12 @@
 			<expression>expand { Interval[2147483640, 2147483647] } per 5</expression>
 			<output>{ Interval[2147483640, 2147483644] }</output>
 		</test>
+		<test name="ExpandPer5LastIntervalEndsAtIntegerMaximum" version="1.3">
+			<capability code="interval-operators"/>
+			<!-- The contributed interval ends at maximum Integer, although the start of a following interval could not be represented -->
+			<expression>expand { Interval[2147483643, 2147483647] } per 5</expression>
+			<output>{ Interval[2147483643, 2147483647] }</output>
+		</test>
 		<test name="ExpandPerLargerThanRemainingIntegerRange" version="1.3">
 			<capability code="interval-operators"/>
 			<!-- No interval of size 5 fits within the input interval -->
