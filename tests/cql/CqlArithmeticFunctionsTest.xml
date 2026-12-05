@@ -872,6 +872,21 @@
 			<expression>predecessor of (minimum Decimal)</expression>
 			<output>null</output>
 		</test>
+		<test name="PredecessorOfIntegerAboveMinimum" version="1.0">
+			<expression>predecessor of -2147483647</expression>
+			<output>-2147483648</output>
+		</test>
+		<test name="PredecessorOfLongAboveMinimum" version="1.5">
+			<capability code="system.long"/>
+			<expression>predecessor of -9223372036854775807L</expression>
+			<output>-9223372036854775808L</output>
+		</test>
+		<test name="PredecessorUnderflowQuantity" version="1.4">
+			<capability code="ucum-unit-conversion-support"/>
+			<!-- The value is already the minimum Decimal, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#predecessor -->
+			<expression>predecessor of System.Quantity { value: minimum Decimal, unit: 'cm' }</expression>
+			<output>null</output>
+		</test>
 	</group>
 	<group name="Power" version="1.0">
 		<capability code="arithmetic-operators"/>
@@ -943,6 +958,45 @@
 			<capability code="system.long"/>
 			<!-- 2^64 cannot be represented as a Long, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#power. Limited to 1.5.3, as above. -->
 			<expression>2L^64L</expression>
+			<output>null</output>
+		</test>
+		<test name="PowerZeroToNegativeExponent" version="1.0">
+			<!-- 1 / 0 cannot be represented, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#power -->
+			<expression>0^-1</expression>
+			<output>null</output>
+		</test>
+		<test name="PowerZeroLToNegativeLongExponent" version="1.5">
+			<capability code="system.long"/>
+			<!-- 1 / 0 cannot be represented, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#power -->
+			<expression>0L^-4294967297L</expression>
+			<output>null</output>
+		</test>
+		<test name="PowerNeg1ToMinInteger" version="1.0">
+			<!-- -1 to an even negative power is exactly 1 -->
+			<expression>(-1)^(minimum Integer)</expression>
+			<output>1.0</output>
+		</test>
+		<test name="PowerNeg1LToNegativeLongExponent" version="1.5">
+			<capability code="system.long"/>
+			<!-- -1 to an odd negative power is exactly -1, for an exponent outside Integer range -->
+			<expression>(-1L)^-4294967297L</expression>
+			<output>-1.0</output>
+		</test>
+		<test name="Power1ToLargeExponent" version="1.0" versionTo="1.5.3">
+			<!-- Limited to 1.5.3: the 2.0 Reference gives Integer and Long power a Decimal result. -->
+			<expression>1^2000000000</expression>
+			<output>1</output>
+		</test>
+		<test name="Power2LTo62L" version="1.5" versionTo="1.5.3">
+			<capability code="system.long"/>
+			<!-- The largest power of 2 that can be represented as a Long. Limited to 1.5.3: the 2.0 Reference gives Integer and Long power a Decimal result. -->
+			<expression>2L^62L</expression>
+			<output>4611686018427387904L</output>
+		</test>
+		<test name="PowerLongExponentOutsideIntegerRange" version="1.5">
+			<capability code="system.long"/>
+			<!-- 2^4294967297 cannot be represented, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#power. An implementation that truncates the exponent to an Integer gets 2L. -->
+			<expression>2L^4294967297L</expression>
 			<output>null</output>
 		</test>
 		<test name="Power2DTo4D" version="1.0">
@@ -1123,6 +1177,21 @@
 		<test name="SuccessorOverflowDecimal" version="1.4">
 			<!-- The argument is already the maximum value for the type, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#successor -->
 			<expression>successor of (maximum Decimal)</expression>
+			<output>null</output>
+		</test>
+		<test name="SuccessorOfIntegerBelowMaximum" version="1.0">
+			<expression>successor of 2147483646</expression>
+			<output>2147483647</output>
+		</test>
+		<test name="SuccessorOfLongBelowMaximum" version="1.5">
+			<capability code="system.long"/>
+			<expression>successor of 9223372036854775806L</expression>
+			<output>9223372036854775807L</output>
+		</test>
+		<test name="SuccessorOverflowQuantity" version="1.4">
+			<capability code="ucum-unit-conversion-support"/>
+			<!-- The value is already the maximum Decimal, so the result is null per https://cql.hl7.org/09-b-cqlreference.html#successor -->
+			<expression>successor of System.Quantity { value: maximum Decimal, unit: 'cm' }</expression>
 			<output>null</output>
 		</test>
 	</group>
