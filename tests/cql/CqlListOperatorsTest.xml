@@ -414,6 +414,12 @@
 			<expression>Exists(null)</expression>
 			<output>false</output>
 		</test>
+		<test name="ExistsListWithNullAndNonNull" version="1.0">
+			<capability code="list-operators" />
+			<!-- exists returns true if the list contains any non-null elements: https://cql.hl7.org/09-b-cqlreference.html#exists -->
+			<expression>exists { 7, null, 11 }</expression>
+			<output>true</output>
+		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#exists -->
 		<test name="ExistsIsTrue" version="1.0">
 			<capability code="list-operators" />
@@ -467,6 +473,30 @@
 			<capability code="list-operators" />
 			<expression>Flatten(null as List&lt;List&lt;Integer&gt;&gt;)</expression>
 			<output>null</output>
+		</test>
+		<test name="FlattenNullListLast" version="1.0">
+			<capability code="list-operators" />
+			<!-- Flatten returns a list of the elements, and only a null argument gives null (https://cql.hl7.org/09-b-cqlreference.html#flatten), so a null list in the argument contributes no elements -->
+			<expression>Flatten({ {1, 2}, null as List&lt;Integer&gt; })</expression>
+			<output>{1, 2}</output>
+		</test>
+		<test name="FlattenNullListFirst" version="1.0">
+			<capability code="list-operators" />
+			<!-- Flatten returns a list of the elements, and only a null argument gives null (https://cql.hl7.org/09-b-cqlreference.html#flatten), so a null list in the argument contributes no elements -->
+			<expression>Flatten({ null as List&lt;Integer&gt;, {1, 2} })</expression>
+			<output>{1, 2}</output>
+		</test>
+		<test name="FlattenNullListBetween" version="1.0">
+			<capability code="list-operators" />
+			<!-- Flatten returns a list of the elements, and only a null argument gives null (https://cql.hl7.org/09-b-cqlreference.html#flatten), so a null list in the argument contributes no elements -->
+			<expression>Flatten({ {1}, null as List&lt;Integer&gt;, {2} })</expression>
+			<output>{1, 2}</output>
+		</test>
+		<test name="FlattenOnlyNullLists" version="1.0">
+			<capability code="list-operators" />
+			<!-- Flatten returns a list of the elements, and only a null argument gives null (https://cql.hl7.org/09-b-cqlreference.html#flatten), so a null list in the argument contributes no elements -->
+			<expression>Flatten({ null as List&lt;Integer&gt;, null as List&lt;Integer&gt; })</expression>
+			<output>{}</output>
 		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#flatten -->
 		<test name="FlattenIsNull" version="1.0">
@@ -1069,6 +1099,11 @@
 		<test name="EquivalentTimeFalse" version="1.0">
 			<capability code="list-operators" />
 			<expression>{ @T15:59:59.999, @T20:59:59.999 } ~ { @T15:59:59.999, @T20:59:59.995 }</expression>
+			<output>false</output>
+		</test>
+		<test name="EquivalentEmptyAndNull" version="1.0">
+			<capability code="list-operators" />
+			<expression>{} ~ null</expression>
 			<output>false</output>
 		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#equivalent-2 -->
