@@ -76,6 +76,11 @@
 			<expression>null as String = null</expression>
 			<output>null</output>
 		</test>
+		<test name="SimpleEqUntypedNullNull" version="1.0">
+			<!-- untyped nulls; per CQL spec "Equal" (https://cql.hl7.org/09-b-cqlreference.html#equal): define "NullEqualIsNull": null = null -->
+			<expression>null = null</expression>
+			<output>null</output>
+		</test>
 		<test name="SimpleEqTrueNull" version="1.0">
 			<expression>true = null</expression>
 			<output>null</output>
@@ -268,6 +273,10 @@
 			<!-- one input specified to hour, the other to day; comparison stops at hour with result null -->
 			<expression>DateTime(2012, 1, 1) = DateTime(2012, 1, 1, 12)</expression>
 			<output>null</output>
+		</test>
+		<test name="RatioNotEqual2" version="1.0">
+			<expression>1'cm':2'cm' = 2'cm':4'cm'</expression>
+			<output>false</output>
 		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#equal -->
 		<test name="IntegerEqualIsTrue" version="1.0">
@@ -887,6 +896,11 @@
 			<expression>null as String ~ null</expression>
 			<output>true</output>
 		</test>
+		<test name="EquivUntypedNullNull" version="1.0">
+			<!-- untyped nulls; per CQL spec "Equivalent" (https://cql.hl7.org/09-b-cqlreference.html#equivalent): define "NullEquivalentIsTrue": null ~ null -->
+			<expression>null ~ null</expression>
+			<output>true</output>
+		</test>
 		<test name="EquivTrueNull" version="1.0">
 			<expression>true ~ null</expression>
 			<output>false</output>
@@ -1024,6 +1038,15 @@
 			<expression>1'cm2' ~ 1'cm'</expression>
 			<output>false</output>
 		</test>
+		<test name="RatioEquivalent2" version="1.0">
+			<expression>1'cm':2'cm' ~ 2'cm':4'cm'</expression>
+			<output>true</output>
+		</test>
+		<test name="EquivLong1Long2" version="1.5">
+			<capability code="system.long"/>
+			<expression>10L ~ 20L</expression>
+			<output>false</output>
+		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#equivalent -->
 		<test name="IntegerEquivalentIsTrue" version="1.0">
 			<expression>4 ~ (2 + 2)</expression>
@@ -1075,6 +1098,11 @@
 		</test>
 		<test name="SimpleNotEqNullNull" version="1.0">
 			<expression>null as String != null</expression>
+			<output>null</output>
+		</test>
+		<test name="SimpleNotEqUntypedNullNull" version="1.0">
+			<!-- untyped nulls; != is not(=), and null = null is null; per CQL spec "Not Equal" (https://cql.hl7.org/09-b-cqlreference.html#not-equal) -->
+			<expression>null != null</expression>
 			<output>null</output>
 		</test>
 		<test name="SimpleNotEqTrueNull" version="1.0">
@@ -1250,7 +1278,9 @@
 			<output>true</output>
 		</test>
 		<test name="NotEquivalentNullNull" version="1.0">
-			<expression invalid="semantic">null !~ null</expression>
+			<!-- untyped nulls are equivalent, so !~ is false; per CQL spec "Not Equivalent" (https://cql.hl7.org/09-b-cqlreference.html#not-equivalent): define "NullNotEquivalentIsFalse": null !~ null -->
+			<expression>null !~ null</expression>
+			<output>false</output>
 		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#not-equivalent -->
 		<test name="ListNotEquivalentIsFalse" version="1.0">
