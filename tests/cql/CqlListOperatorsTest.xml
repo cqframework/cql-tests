@@ -404,6 +404,30 @@
 			<expression>Flatten(null as List&lt;List&lt;Integer&gt;&gt;)</expression>
 			<output>null</output>
 		</test>
+		<test name="FlattenNullListLast" version="1.0">
+			<capability code="list-operators" />
+			<!-- Flatten returns a list of the elements, and only a null argument gives null (https://cql.hl7.org/09-b-cqlreference.html#flatten), so a null list in the argument contributes no elements -->
+			<expression>Flatten({ {1, 2}, null as List&lt;Integer&gt; })</expression>
+			<output>{1, 2}</output>
+		</test>
+		<test name="FlattenNullListFirst" version="1.0">
+			<capability code="list-operators" />
+			<!-- Flatten returns a list of the elements, and only a null argument gives null (https://cql.hl7.org/09-b-cqlreference.html#flatten), so a null list in the argument contributes no elements -->
+			<expression>Flatten({ null as List&lt;Integer&gt;, {1, 2} })</expression>
+			<output>{1, 2}</output>
+		</test>
+		<test name="FlattenNullListBetween" version="1.0">
+			<capability code="list-operators" />
+			<!-- Flatten returns a list of the elements, and only a null argument gives null (https://cql.hl7.org/09-b-cqlreference.html#flatten), so a null list in the argument contributes no elements -->
+			<expression>Flatten({ {1}, null as List&lt;Integer&gt;, {2} })</expression>
+			<output>{1, 2}</output>
+		</test>
+		<test name="FlattenOnlyNullLists" version="1.0">
+			<capability code="list-operators" />
+			<!-- Flatten returns a list of the elements, and only a null argument gives null (https://cql.hl7.org/09-b-cqlreference.html#flatten), so a null list in the argument contributes no elements -->
+			<expression>Flatten({ null as List&lt;Integer&gt;, null as List&lt;Integer&gt; })</expression>
+			<output>{}</output>
+		</test>
 	</group>
 	<group name="First" version="1.0">
 		<capability code="list-operators" />
