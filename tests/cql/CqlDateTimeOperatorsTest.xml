@@ -207,6 +207,12 @@
  			<expression>@T15:59:59.999 + 300 minutes</expression>
 			<output>@T20:59:59.999</output>
 		</test>
+		<test name="DateAddMonthsToLastDayOfMonth" version="1.4">
+			<capability code="date-time-arithmetic"/>
+			<!-- if the resulting date is not valid, the last day of the resulting calendar month is used: https://cql.hl7.org/02-authorsguide.html#datetime-arithmetic -->
+			<expression>@2026-01-31 + 1 month</expression>
+			<output>@2026-02-28</output>
+		</test>
 	</group>
 	<group name="After" version="1.4">
 		<capability code="timing-phrases.before-after"/>
@@ -757,6 +763,42 @@
 			<!-- one year boundary is crossed though the dates are a day apart; contrast with Duration (years between) which is 0 -->
 			<expression>difference in years between @2011-12-31 and @2012-01-01</expression>
 			<output>1</output>
+		</test>
+		<test name="DateTimeDifferenceHoursBoundary" version="1.4">
+			<capability code="difference-in"/>
+			<!-- difference counts the boundaries crossed, here one hour boundary: https://cql.hl7.org/09-b-cqlreference.html#difference -->
+			<expression>difference in hours between @2026-01-01T09:59:59.999 and @2026-01-01T10:00:00.000</expression>
+			<output>1</output>
+		</test>
+		<test name="DateTimeDifferenceSecondsBoundary" version="1.4">
+			<capability code="difference-in"/>
+			<!-- difference counts the boundaries crossed, here one second boundary: https://cql.hl7.org/09-b-cqlreference.html#difference -->
+			<expression>difference in seconds between @2026-01-01T09:59:59.999 and @2026-01-01T10:00:00.000</expression>
+			<output>1</output>
+		</test>
+		<test name="DateTimeDifferenceDaysBefore1970" version="1.4">
+			<capability code="difference-in"/>
+			<!-- no day boundary is crossed; the same rule applies before 1970: https://cql.hl7.org/09-b-cqlreference.html#difference -->
+			<expression>difference in days between @1969-06-01T00:00:00.000 and @1969-06-01T12:00:00.000</expression>
+			<output>0</output>
+		</test>
+		<test name="DateDifferenceWeeksAcrossSunday" version="1.4">
+			<capability code="difference-in"/>
+			<!-- 2026-01-04 is a Sunday, and Sunday is the first day of the week for counting boundaries: https://cql.hl7.org/09-b-cqlreference.html#difference -->
+			<expression>difference in weeks between @2026-01-03 and @2026-01-04</expression>
+			<output>1</output>
+		</test>
+		<test name="DateDifferenceWeeksNegative" version="1.4">
+			<capability code="difference-in"/>
+			<!-- 148 Sundays lie in (2023-02-28, 2026-01-03]; the result is negative because the first argument is later: https://cql.hl7.org/09-b-cqlreference.html#difference -->
+			<expression>difference in weeks between @2026-01-03 and @2023-02-28</expression>
+			<output>-148</output>
+		</test>
+		<test name="DateDifferenceDaysToMaximumDate" version="1.4">
+			<capability code="difference-in"/>
+			<!-- Date values range up to @9999-12-31: https://cql.hl7.org/09-b-cqlreference.html#date -->
+			<expression>difference in days between @2026-01-01 and @9999-12-31</expression>
+			<output>2912442</output>
 		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#difference -->
 		<test name="DifferenceInMonths" version="1.4">
