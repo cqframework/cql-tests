@@ -886,6 +886,11 @@
 			<expression>{ @T15:59:59.999, @T20:59:59.999 } ~ { @T15:59:59.999, @T20:59:59.995 }</expression>
 			<output>false</output>
 		</test>
+		<test name="EquivalentEmptyAndNull" version="1.0">
+			<capability code="list-operators" />
+			<expression>{} ~ null</expression>
+			<output>false</output>
+		</test>
 	</group>
 	<group name="NotEqual" version="1.0">
 		<capability code="list-operators" />

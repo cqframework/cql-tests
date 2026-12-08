@@ -269,6 +269,10 @@
 			<expression>DateTime(2012, 1, 1) = DateTime(2012, 1, 1, 12)</expression>
 			<output>null</output>
 		</test>
+		<test name="RatioNotEqual2" version="1.0">
+			<expression>1'cm':2'cm' = 2'cm':4'cm'</expression>
+			<output>false</output>
+		</test>
 	</group>
 	<group name="Greater" version="1.0">
 		<capability code="comparison-operators"/>
@@ -893,6 +897,15 @@
 		<test name="EquivQuantityDimensionMismatch" version="1.0">
 			<!-- mismatched dimensions are not equivalent -->
 			<expression>1'cm2' ~ 1'cm'</expression>
+			<output>false</output>
+		</test>
+		<test name="RatioEquivalent2" version="1.0">
+			<expression>1'cm':2'cm' ~ 2'cm':4'cm'</expression>
+			<output>true</output>
+		</test>
+		<test name="EquivLong1Long2" version="1.5">
+			<capability code="system.long"/>
+			<expression>10L ~ 20L</expression>
 			<output>false</output>
 		</test>
 	</group>
