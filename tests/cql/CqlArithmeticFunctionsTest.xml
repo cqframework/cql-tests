@@ -191,6 +191,13 @@
 			<expression>Ceiling(-2147483649.2)</expression>
 			<output>null</output>
 		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#ceiling -->
+		<!-- The 2.0 Reference adds "If the result of the operation cannot be represented as an Integer, the result is null." -->
+		<test name="CeilingOverflowIsNull" version="2.0">
+			<capability code="precision-operators-for-decimal-and-date-time-types" />
+			<expression>Ceiling(3147483647.05)</expression>
+			<output>null</output>
+		</test>
 	</group>
 	<group name="Divide" version="1.0">
 		<capability code="arithmetic-operators"/>
@@ -262,6 +269,12 @@
 			<!-- right argument 0 yields null per https://cql.hl7.org/09-b-cqlreference.html#divide -->
 			<capability code="ucum-unit-conversion-support"/>
 			<expression>5.0 'g' / 0</expression>
+			<output>null</output>
+		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#divide -->
+		<test name="DecimalDivideByZeroIsNull" version="1.0">
+			<capability code="arithmetic-operators" />
+			<expression>2.2 / 0</expression>
 			<output>null</output>
 		</test>
 	</group>
@@ -850,6 +863,12 @@
 			<expression>predecessor of @T00:00:00.000</expression>
 			<output>null</output>
 		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#predecessor -->
+		<test name="DecimalMostPrecisePredecessor" version="1.0">
+			<capability code="arithmetic-operators" />
+			<expression>predecessor of 1.00000000</expression>
+			<output>0.99999999</output>
+		</test>
 	</group>
 	<group name="Power" version="1.0">
 		<capability code="arithmetic-operators"/>
@@ -915,6 +934,12 @@
 			<expression>Power(2, -2) ~ 0.25</expression>
 			<output>true</output>
 		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#power -->
+		<test name="PowerIsNull" version="1.0">
+			<capability code="arithmetic-operators" />
+			<expression>2.5^null</expression>
+			<output>null</output>
+		</test>
 	</group>
 	<group name="Round" version="1.0">
 		<capability code="precision-operators-for-decimal-and-date-time-types"/>
@@ -971,6 +996,13 @@
 			<!-- null precision is treated as 0 per https://cql.hl7.org/09-b-cqlreference.html#round -->
 			<expression>Round(3.14159, null)</expression>
 			<output>3.0</output>
+		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#round -->
+		<!-- Round(Quantity) is new in 2.0. -->
+		<test name="QuantityRound" version="2.0">
+			<capability code="precision-operators-for-decimal-and-date-time-types" />
+			<expression>Round(2.54 'cm')</expression>
+			<output>3 'cm'</output>
 		</test>
 	</group>
 	<group name="Subtract" version="1.0">
@@ -1074,6 +1106,12 @@
 		<test name="SuccessorOverflowT" version="1.0">
 			<expression>successor of @T23:59:59.999</expression>
 			<output>null</output>
+		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#successor -->
+		<test name="DecimalMostPreciseSuccessor" version="1.0">
+			<capability code="arithmetic-operators" />
+			<expression>successor of 1.00000000</expression>
+			<output>1.00000001</output>
 		</test>
 	</group>
 	<group name="Truncate" version="1.0">
