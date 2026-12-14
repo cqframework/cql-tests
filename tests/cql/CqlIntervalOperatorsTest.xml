@@ -354,7 +354,7 @@
 			<expression>expand Interval[@T10:00, @T12:30) per hour</expression>
 			<output>{ @T10, @T11, @T12 }</output>
 		</test>
-		<!-- Time arithmetic wraps past midnight in 2.0 (https://cql.hl7.org/09-b-cqlreference.html#add-1: "As Time is cyclic, the result of overflowing the time value will be wrapped around the beginning of the day"), so the interval of size per that starts at @T23 would end at @T01, before its start. It is not an interval that ends on or before the upper boundary (https://cql.hl7.org/09-b-cqlreference.html#expand), so expansion stops at @T22. 1.5.3 doesn't say what Time arithmetic past midnight gives. -->
+		<!-- Time arithmetic wraps past midnight in 2.0 (https://cql.hl7.org/09-b-cqlreference.html#add-1: "As Time is cyclic, the result of overflowing the time value will be wrapped around the beginning of the day"), so the interval of size per that starts at @T23 would end at @T01, before its start. It is not an interval that ends on or before the upper boundary (https://cql.hl7.org/09-b-cqlreference.html#expand), so expansion stops at @T22. A step of a day or more wraps all the way round (@T01 + 25 hours is @T02), so the first step would be one hour long, not one of the "intervals of size per"; no Time interval is that long, so the result is empty. 1.5.3 doesn't say what Time arithmetic past midnight gives. -->
 		<test name="ExpandPer3HoursPastMidnight" version="2.0">
 			<capability code="interval-operators"/>
 			<expression>expand { Interval[@T20:00, @T23:00] } per 3 hours</expression>
@@ -369,6 +369,16 @@
 			<capability code="interval-operators"/>
 			<expression>expand Interval[@T20:00, @T23:00] per 3 hours</expression>
 			<output>{ @T20 }</output>
+		</test>
+		<test name="ExpandPer25Hours" version="2.0">
+			<capability code="interval-operators"/>
+			<expression>expand { Interval[@T01:00, @T23:00] } per 25 hours</expression>
+			<output>{ }</output>
+		</test>
+		<test name="ExpandPer25HoursIntervalOverload" version="2.0">
+			<capability code="interval-operators"/>
+			<expression>expand Interval[@T01:00, @T23:00] per 25 hours</expression>
+			<output>{ }</output>
 		</test>
 		<test name="ExpandPer1" version="1.3">
 			<capability code="interval-operators"/>
