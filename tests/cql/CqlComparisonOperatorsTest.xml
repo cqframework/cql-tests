@@ -291,6 +291,15 @@
 			<expression>@2022-02-22T00:00:00.000-05:00 same day as @2022-02-22T04:59:00.000Z</expression>
 			<output>true</output>
 		</test>
+		<test name="DateTimeEqDayPrecisionDifferentOffsets" version="1.4">
+			<!-- Offsets are normalized only at hour precision or finer, so the dates compare as written -->
+			<expression>@2026-01-01T-07:00 = @2026-01-01T+00:00</expression>
+			<output>true</output>
+		</test>
+		<test name="DateTimeEqDayPrecisionDifferentOffsetsReversed" version="1.4">
+			<expression>@2026-01-01T+00:00 = @2026-01-01T-07:00</expression>
+			<output>true</output>
+		</test>
 		<test name="TimeEq10A10A" version="1.0">
 			<expression>@T10:00:00.000 = @T10:00:00.000</expression>
 			<output>true</output>
@@ -1107,6 +1116,10 @@
 			<expression>@2012-01-01 ~ @2012-01-01T12</expression>
 			<output>false</output>
 		</test>
+		<test name="DateTimeEquivDayPrecisionDifferentOffsets" version="1.4">
+			<expression>@2026-01-01T-07:00 ~ @2026-01-01T+00:00</expression>
+			<output>true</output>
+		</test>
 	</group>
 	<group name="Not Equal" version="1.0">
 		<capability code="comparison-operators"/>
@@ -1262,6 +1275,10 @@
 			<!-- not(null) = null when precision comparison is uncertain -->
 			<expression>DateTime(2012, 1, 1) != DateTime(2012, 1, 1, 12)</expression>
 			<output>null</output>
+		</test>
+		<test name="DateTimeNotEqDayPrecisionDifferentOffsets" version="1.4">
+			<expression>@2026-01-01T-07:00 != @2026-01-01T+00:00</expression>
+			<output>false</output>
 		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#not-equal -->
 		<test name="IntegerNotEqualIsFalse" version="1.0">
