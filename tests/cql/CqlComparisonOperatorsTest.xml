@@ -291,14 +291,21 @@
 			<expression>@2022-02-22T00:00:00.000-05:00 same day as @2022-02-22T04:59:00.000Z</expression>
 			<output>true</output>
 		</test>
-		<test name="DateTimeEqDayPrecisionDifferentOffsets" version="1.4">
-			<!-- Offsets are normalized only at hour precision or finer, so the dates compare as written -->
-			<expression>@2026-01-01T-07:00 = @2026-01-01T+00:00</expression>
+		<test name="DateTimeEqDayPrecisionNormalized" version="1.4">
+			<!-- With no precision requested, = compares to millisecond precision, so the offsets are normalized
+			     even though the values stop at day. Both days start at 2025-12-31T12:00Z, so they are equal
+			     at whatever offset the evaluation request has. -->
+			<expression>@2026-01-01T+12:00 = @2025-12-31T-12:00</expression>
 			<output>true</output>
 		</test>
-		<test name="DateTimeEqDayPrecisionDifferentOffsetsReversed" version="1.4">
-			<expression>@2026-01-01T+00:00 = @2026-01-01T-07:00</expression>
+		<test name="DateTimeEqDayPrecisionNormalizedReversed" version="1.4">
+			<expression>@2025-12-31T-12:00 = @2026-01-01T+12:00</expression>
 			<output>true</output>
+		</test>
+		<test name="DateTimeSameDayAsNotNormalized" version="1.4">
+			<!-- same day as requests day precision, so no normalization: the dates compare as written -->
+			<expression>@2026-01-01T+12:00 same day as @2025-12-31T-12:00</expression>
+			<output>false</output>
 		</test>
 		<test name="TimeEq10A10A" version="1.0">
 			<expression>@T10:00:00.000 = @T10:00:00.000</expression>
@@ -1116,8 +1123,8 @@
 			<expression>@2012-01-01 ~ @2012-01-01T12</expression>
 			<output>false</output>
 		</test>
-		<test name="DateTimeEquivDayPrecisionDifferentOffsets" version="1.4">
-			<expression>@2026-01-01T-07:00 ~ @2026-01-01T+00:00</expression>
+		<test name="DateTimeEquivDayPrecisionNormalized" version="1.4">
+			<expression>@2026-01-01T+12:00 ~ @2025-12-31T-12:00</expression>
 			<output>true</output>
 		</test>
 	</group>
@@ -1276,8 +1283,8 @@
 			<expression>DateTime(2012, 1, 1) != DateTime(2012, 1, 1, 12)</expression>
 			<output>null</output>
 		</test>
-		<test name="DateTimeNotEqDayPrecisionDifferentOffsets" version="1.4">
-			<expression>@2026-01-01T-07:00 != @2026-01-01T+00:00</expression>
+		<test name="DateTimeNotEqDayPrecisionNormalized" version="1.4">
+			<expression>@2026-01-01T+12:00 != @2025-12-31T-12:00</expression>
 			<output>false</output>
 		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#not-equal -->
