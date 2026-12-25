@@ -120,6 +120,18 @@
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
+			<xs:element name="includedLibrary" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						The CQL source of a library that the test's 'library' includes, for tests of behaviour
+						that involves more than one library (for example function resolution across included
+						libraries). The source must declare the library's name and version, and these must
+						match the test library's include declaration. Included libraries are made available
+						to the engine before the test's library is translated and evaluated; they are not
+						evaluated themselves. Only used with 'library', not with 'expression'.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 
 			<xs:choice>
 				<xs:annotation>

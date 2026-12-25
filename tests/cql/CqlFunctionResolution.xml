@@ -1,0 +1,315 @@
+<tests xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://hl7.org/fhirpath/tests" xsi:schemaLocation="http://hl7.org/fhirpath/tests ../testSchema.xsd"
+	name="FunctionResolution" reference="https://cql.hl7.org/03-developersguide.html#function-resolution">
+    <notes>Function definition and resolution across overloads, System and included libraries. The expected results follow the clarifications proposed in HL7 Jira FHIR-60542 (https://jira.hl7.org/browse/FHIR-60542); see also cqframework/clinical_quality_language#1643.</notes>
+    <group name="DuplicateSignatures" reference="https://cql.hl7.org/03-developersguide.html#defining-functions">
+        <notes>Within one library, the name together with the operand types must be unique (FHIR-60542, proposed change 1).</notes>
+        <test name="DuplicateFunctionSignature">
+            <!-- Two functions in one library with the same name and operand types, differing only in operand name and body, are an error. -->
+            <library invalid="semantic">
+                library DuplicateFunctionSignature version '1.0.0'
+
+                define function Twice(x Integer): x * 2
+                define function Twice(y Integer): y * 3
+
+                define output: Twice(1)
+            </library>
+        </test>
+        <test name="DuplicateFunctionSignatureDifferentReturnType">
+            <!-- The return type is not part of the signature: two functions that differ only in return type are an error. -->
+            <library invalid="semantic">
+                library DuplicateFunctionSignatureDifferentReturnType version '1.0.0'
+
+                define function Twice(x Integer): x * 2
+                define function Twice(x Integer): 'two'
+
+                define output: Twice(1)
+            </library>
+        </test>
+        <test name="DuplicateFunctionSignatureFluentAndNonFluent">
+            <!-- Fluent is not part of the signature: a fluent and a non-fluent function with the same name and operand types are an error. -->
+            <library invalid="semantic">
+                library DuplicateFunctionSignatureFluentAndNonFluent version '1.0.0'
+
+                define function Twice(x Integer): x * 2
+                define fluent function Twice(x Integer): x * 3
+
+                define output: Twice(1)
+            </library>
+        </test>
+        <test name="SameSignatureInDifferentLibraries">
+            <!-- Functions in different libraries may have the same name and operand types. -->
+            <includedLibrary>
+                library SameSignatureInDifferentLibrariesA version '1.0.0'
+
+                define function Twice(x Integer): x * 2
+            </includedLibrary>
+            <library>
+                library SameSignatureInDifferentLibraries version '1.0.0'
+
+                include SameSignatureInDifferentLibrariesA version '1.0.0' called SameSignatureInDifferentLibrariesA
+
+                define function Twice(x Integer): x * 3
+
+                define output: Twice(1) + SameSignatureInDifferentLibrariesA.Twice(1)
+            </library>
+            <output name="output">5</output>
+        </test>
+    </group>
+    <group name="ConversionScore" reference="https://cql.hl7.org/03-developersguide.html#conversion-precedence">
+        <notes>Each argument scores by its Conversion Precedence rank; the overload with the lowest total score wins, and a tie is an ambiguity error (FHIR-60542, proposed change 2).</notes>
+        <test name="ConversionScoreSummedAcrossArguments">
+            <!-- m(Quantity, Integer) needs one Integer to Quantity conversion; m(Decimal, Decimal) needs two Integer to Decimal conversions, and scores higher. -->
+            <library>
+                library ConversionScoreSummedAcrossArguments version '1.0.0'
+
+                define function m(a Quantity, b Integer): 'QuantityInteger'
+                define function m(a Decimal, b Decimal): 'DecimalDecimal'
+
+                define output: m(1, 1)
+            </library>
+            <output name="output">'QuantityInteger'</output>
+        </test>
+        <test name="AmbiguousMultipleArgumentOverload">
+            <!-- Each overload needs one Integer to Decimal conversion, so the scores tie and the call is ambiguous. -->
+            <library invalid="semantic">
+                library AmbiguousMultipleArgumentOverload version '1.0.0'
+
+                define function h(a Integer, b Decimal): 'IntegerDecimal'
+                define function h(a Decimal, b Integer): 'DecimalInteger'
+
+                define output: h(1, 1)
+            </library>
+        </test>
+    </group>
+    <group name="LocalAndSystemFunctions" reference="https://cql.hl7.org/03-developersguide.html#function-resolution">
+        <notes>An unqualified call searches the calling library, then System; operator syntax resolves only against System (FHIR-60542, proposed changes 3 and 4).</notes>
+        <test name="LocalFunctionBeforeSystem">
+            <!-- A local function with the name and signature of a System function is found first. -->
+            <library>
+                library LocalFunctionBeforeSystem version '1.0.0'
+
+                define function Abs(x Integer): -100
+
+                define output: Abs(5)
+            </library>
+            <output name="output">-100</output>
+        </test>
+        <test name="LocalConvertingFunctionBeforeSystemExact">
+            <!-- The calling library is searched before System, so a local overload that needs a conversion wins over an exact System match. -->
+            <library>
+                library LocalConvertingFunctionBeforeSystemExact version '1.0.0'
+
+                define function Abs(x Decimal): -100.0
+
+                define output: Abs(5)
+            </library>
+            <output name="output">-100.0</output>
+        </test>
+        <test name="OperatorSyntaxUsesSystem">
+            <!-- Operator syntax resolves only against System, even when the calling library declares a function with the operator's name and signature. -->
+            <library>
+                library OperatorSyntaxUsesSystem version '1.0.0'
+
+                define function Add(a Integer, b Integer): -1
+
+                define output: 1 + 2
+            </library>
+            <output name="output">3</output>
+        </test>
+        <test name="NamedCallUsesLocalOverSystem">
+            <!-- The same local Add, called by name, is found before System's Add. -->
+            <library>
+                library NamedCallUsesLocalOverSystem version '1.0.0'
+
+                define function Add(a Integer, b Integer): -1
+
+                define output: Add(1, 2)
+            </library>
+            <output name="output">-1</output>
+        </test>
+        <test name="FhirPathNameResolvesAsOrdinaryCall">
+            <!-- A dot call with a FHIRPath function name (toString) is translated to the CQL operator (ToString) and resolved as an ordinary unqualified call, so a local non-fluent ToString(Integer) is found first. -->
+            <library>
+                library FhirPathNameResolvesAsOrdinaryCall version '1.0.0'
+
+                define function ToString(x Integer): 'local'
+
+                define output: 5.toString()
+            </library>
+            <output name="output">'local'</output>
+        </test>
+    </group>
+    <group name="IncludedLibraries" reference="https://cql.hl7.org/03-developersguide.html#fluent-functions">
+        <notes>A fluent call searches the calling library, System, then each included library in include order; the first source with an applicable overload wins (FHIR-60542, proposed change 3).</notes>
+        <test name="FluentCallToIncludedLibrary">
+            <!-- A fluent function in an included library can be called with dot syntax. -->
+            <includedLibrary>
+                library FluentCallToIncludedLibraryA version '1.0.0'
+
+                define fluent function tag(x Integer): 'A'
+            </includedLibrary>
+            <library>
+                library FluentCallToIncludedLibrary version '1.0.0'
+
+                include FluentCallToIncludedLibraryA version '1.0.0' called A
+
+                define output: 1.tag()
+            </library>
+            <output name="output">'A'</output>
+        </test>
+        <test name="FluentSameSignatureEarlierIncludeWins">
+            <!-- Two included libraries declare the same fluent signature: the one included first is used. -->
+            <includedLibrary>
+                library FluentSameSignatureEarlierIncludeWinsA version '1.0.0'
+
+                define fluent function tag(x Integer): 'A'
+            </includedLibrary>
+            <includedLibrary>
+                library FluentSameSignatureEarlierIncludeWinsB version '1.0.0'
+
+                define fluent function tag(x Integer): 'B'
+            </includedLibrary>
+            <library>
+                library FluentSameSignatureEarlierIncludeWins version '1.0.0'
+
+                include FluentSameSignatureEarlierIncludeWinsA version '1.0.0' called A
+                include FluentSameSignatureEarlierIncludeWinsB version '1.0.0' called B
+
+                define output: 1.tag()
+            </library>
+            <output name="output">'A'</output>
+        </test>
+        <test name="FluentSameSignatureEarlierIncludeWinsReversed">
+            <!-- The same two libraries as FluentSameSignatureEarlierIncludeWins, included in the opposite order. -->
+            <includedLibrary>
+                library FluentSameSignatureEarlierIncludeWinsReversedB version '1.0.0'
+
+                define fluent function tag(x Integer): 'B'
+            </includedLibrary>
+            <includedLibrary>
+                library FluentSameSignatureEarlierIncludeWinsReversedA version '1.0.0'
+
+                define fluent function tag(x Integer): 'A'
+            </includedLibrary>
+            <library>
+                library FluentSameSignatureEarlierIncludeWinsReversed version '1.0.0'
+
+                include FluentSameSignatureEarlierIncludeWinsReversedB version '1.0.0' called B
+                include FluentSameSignatureEarlierIncludeWinsReversedA version '1.0.0' called A
+
+                define output: 1.tag()
+            </library>
+            <output name="output">'B'</output>
+        </test>
+        <test name="FluentEarlierApplicableIncludeWins">
+            <!-- The first included library has an applicable widen(Decimal); it wins over an exact widen(Integer) in a later include, which would score lower. -->
+            <includedLibrary>
+                library FluentEarlierApplicableIncludeWinsB version '1.0.0'
+
+                define fluent function widen(x Decimal): 'B-Decimal'
+            </includedLibrary>
+            <includedLibrary>
+                library FluentEarlierApplicableIncludeWinsA version '1.0.0'
+
+                define fluent function widen(x Integer): 'A-Integer'
+            </includedLibrary>
+            <library>
+                library FluentEarlierApplicableIncludeWins version '1.0.0'
+
+                include FluentEarlierApplicableIncludeWinsB version '1.0.0' called B
+                include FluentEarlierApplicableIncludeWinsA version '1.0.0' called A
+
+                define output: 1.widen()
+            </library>
+            <output name="output">'B-Decimal'</output>
+        </test>
+        <test name="FluentLocalBeforeIncluded">
+            <!-- The calling library is searched before included libraries, so a local fluent widen(Decimal) wins over an exact widen(Integer) in an include. -->
+            <includedLibrary>
+                library FluentLocalBeforeIncludedA version '1.0.0'
+
+                define fluent function widen(x Integer): 'A-Integer'
+            </includedLibrary>
+            <library>
+                library FluentLocalBeforeIncluded version '1.0.0'
+
+                include FluentLocalBeforeIncludedA version '1.0.0' called A
+
+                define fluent function widen(x Decimal): 'local-Decimal'
+
+                define output: 1.widen()
+            </library>
+            <output name="output">'local-Decimal'</output>
+        </test>
+        <test name="FluentIncludeWithoutApplicableOverloadSkipped">
+            <!-- The first included library has a fluent g, but only g(String); it is skipped and the later include's g(Integer) is used. -->
+            <includedLibrary>
+                library FluentIncludeWithoutApplicableOverloadSkippedX version '1.0.0'
+
+                define fluent function g(x String): 'X-String'
+            </includedLibrary>
+            <includedLibrary>
+                library FluentIncludeWithoutApplicableOverloadSkippedY version '1.0.0'
+
+                define fluent function g(x Integer): 'Y-Integer'
+            </includedLibrary>
+            <library>
+                library FluentIncludeWithoutApplicableOverloadSkipped version '1.0.0'
+
+                include FluentIncludeWithoutApplicableOverloadSkippedX version '1.0.0' called X
+                include FluentIncludeWithoutApplicableOverloadSkippedY version '1.0.0' called Y
+
+                define output: 1.g()
+            </library>
+            <output name="output">'Y-Integer'</output>
+        </test>
+        <test name="FluentPrivateOverloadSkipped">
+            <!-- Only public functions of an included library are candidates: the private exact hidden(Integer) is skipped and the public hidden(Decimal) is used. -->
+            <includedLibrary>
+                library FluentPrivateOverloadSkippedC version '1.0.0'
+
+                define private fluent function hidden(x Integer): 'private-Integer'
+                define fluent function hidden(x Decimal): 'public-Decimal'
+            </includedLibrary>
+            <library>
+                library FluentPrivateOverloadSkipped version '1.0.0'
+
+                include FluentPrivateOverloadSkippedC version '1.0.0' called C
+
+                define output: 1.hidden()
+            </library>
+            <output name="output">'public-Decimal'</output>
+        </test>
+        <test name="FluentIncludedFunctionWithSystemName">
+            <!-- System has a non-fluent Successor(Integer), which can't be called with dot syntax; the dot call reaches the included library's fluent Successor(Integer). -->
+            <includedLibrary>
+                library FluentIncludedFunctionWithSystemNameD version '1.0.0'
+
+                define fluent function Successor(x Integer): -3
+            </includedLibrary>
+            <library>
+                library FluentIncludedFunctionWithSystemName version '1.0.0'
+
+                include FluentIncludedFunctionWithSystemNameD version '1.0.0' called D
+
+                define output: 5.Successor()
+            </library>
+            <output name="output">-3</output>
+        </test>
+        <test name="UnqualifiedCallDoesNotSearchIncludes">
+            <!-- A non-fluent unqualified call searches only the calling library and System, so a function defined only in an included library is not found. -->
+            <includedLibrary>
+                library UnqualifiedCallDoesNotSearchIncludesC version '1.0.0'
+
+                define function plain(x Integer): 'plain'
+            </includedLibrary>
+            <library invalid="semantic">
+                library UnqualifiedCallDoesNotSearchIncludes version '1.0.0'
+
+                include UnqualifiedCallDoesNotSearchIncludesC version '1.0.0' called C
+
+                define output: plain(1)
+            </library>
+        </test>
+    </group>
+</tests>
