@@ -20,7 +20,7 @@
        xsi:schemaLocation="http://hl7.org/fhirpath/tests ../testSchema.xsd"
        name="CQLTimeZoneOffsetTest"
        reference="https://cql.hl7.org/09-b-cqlreference.html#datetime-operators-2"
-       version="1.5">
+       version="1.4">
 
     <capability code="timezone-offset"/>
 
@@ -29,17 +29,17 @@
          Every DateTime carries an offset, so results do not depend on the
          evaluation request.
          ================================================================ -->
-    <group name="Explicit timezone offsets" version="1.5">
+    <group name="Explicit timezone offsets" version="1.4">
         <capability code="timezone-offset"/>
 
-        <test name="TimezoneOffset_ExplicitUTC_IsZero" version="1.5">
+        <test name="TimezoneOffset_ExplicitUTC_IsZero" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="component-extraction"/>
             <expression>timezoneoffset from @2012-04-01T00:00Z</expression>
             <output>0.0</output>
         </test>
 
-        <test name="TimezoneOffset_ExplicitPlusZero_IsZero" version="1.5">
+        <test name="TimezoneOffset_ExplicitPlusZero_IsZero" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="component-extraction"/>
             <!--
@@ -49,14 +49,14 @@
             <output>0.0</output>
         </test>
 
-        <test name="TimezoneOffset_ExplicitPositiveWholeHour" version="1.5">
+        <test name="TimezoneOffset_ExplicitPositiveWholeHour" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="component-extraction"/>
             <expression>timezoneoffset from @2012-04-01T00:00+05:00</expression>
             <output>5.0</output>
         </test>
 
-        <test name="TimezoneOffset_ExplicitPositiveHalfHour" version="1.5">
+        <test name="TimezoneOffset_ExplicitPositiveHalfHour" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="component-extraction"/>
             <!--
@@ -66,14 +66,14 @@
             <output>5.5</output>
         </test>
 
-        <test name="TimezoneOffset_ExplicitNegativeWholeHour" version="1.5">
+        <test name="TimezoneOffset_ExplicitNegativeWholeHour" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="component-extraction"/>
             <expression>timezoneoffset from @2012-04-01T00:00-05:00</expression>
             <output>-5.0</output>
         </test>
 
-        <test name="TimezoneOffset_ExplicitNegativeHalfHour" version="1.5">
+        <test name="TimezoneOffset_ExplicitNegativeHalfHour" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="component-extraction"/>
             <!--
@@ -83,28 +83,28 @@
             <output>-9.5</output>
         </test>
 
-        <test name="TimezoneOffset_NullDateTime_ReturnsNull" version="1.5">
+        <test name="TimezoneOffset_NullDateTime_ReturnsNull" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="component-extraction"/>
             <expression>timezoneoffset from (null as DateTime)</expression>
             <output>null</output>
         </test>
 
-        <test name="TimezoneOffset_UTCandPlusZero_Equal" version="1.5">
+        <test name="TimezoneOffset_UTCandPlusZero_Equal" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="component-extraction"/>
             <expression>(timezoneoffset from @2012-04-01T00:00Z) = (timezoneoffset from @2012-04-01T00:00+00:00)</expression>
             <output>true</output>
         </test>
 
-        <test name="TimezoneOffset_PositiveGreaterThanNegative_True" version="1.5">
+        <test name="TimezoneOffset_PositiveGreaterThanNegative_True" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="component-extraction"/>
             <expression>(timezoneoffset from @2012-04-01T00:00+05:00) > (timezoneoffset from @2012-04-01T00:00-05:00)</expression>
             <output>true</output>
         </test>
 
-        <test name="TimezoneOffset_ArithmeticOnExtractedOffsets" version="1.5">
+        <test name="TimezoneOffset_ArithmeticOnExtractedOffsets" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="component-extraction"/>
             <!--
@@ -114,13 +114,13 @@
             <output>0.5</output>
         </test>
 
-        <test name="DateTimeEquality_ExplicitSameOffset_True" version="1.5">
+        <test name="DateTimeEquality_ExplicitSameOffset_True" version="1.4">
             <capability code="timezone-offset"/>
             <expression>@2012-04-01T00:00+05:00 = @2012-04-01T00:00+05:00</expression>
             <output>true</output>
         </test>
 
-        <test name="DateTimeEquality_DifferentOffsetsSameInstant_True" version="1.5">
+        <test name="DateTimeEquality_DifferentOffsetsSameInstant_True" version="1.4">
             <capability code="timezone-offset"/>
             <!--
               @2012-04-01T06:00+06:00 and @2012-04-01T00:00+00:00 both
@@ -130,7 +130,7 @@
             <output>true</output>
         </test>
 
-        <test name="DateTimeEquality_DifferentOffsetsDifferentInstant_False" version="1.5">
+        <test name="DateTimeEquality_DifferentOffsetsDifferentInstant_False" version="1.4">
             <capability code="timezone-offset"/>
             <!--
               @2012-04-01T00:00+06:00 = 2012-03-31T18:00Z
@@ -141,7 +141,7 @@
             <output>false</output>
         </test>
 
-        <test name="DateTimeOrdering_UTCplusSixBeforeUTC_True" version="1.5">
+        <test name="DateTimeOrdering_UTCplusSixBeforeUTC_True" version="1.4">
             <capability code="timezone-offset"/>
             <!--
               @2012-04-01T00:00+06:00 = 2012-03-31T18:00Z  (earlier)
@@ -152,19 +152,19 @@
             <output>true</output>
         </test>
 
-        <test name="DateTimeOrdering_SameInstantNotLessThan_False" version="1.5">
+        <test name="DateTimeOrdering_SameInstantNotLessThan_False" version="1.4">
             <capability code="timezone-offset"/>
             <expression>@2012-04-01T06:00+06:00 &lt; @2012-04-01T00:00+00:00</expression>
             <output>false</output>
         </test>
 
-        <test name="DateTimeOrdering_ChronologicalSameOffset_True" version="1.5">
+        <test name="DateTimeOrdering_ChronologicalSameOffset_True" version="1.4">
             <capability code="timezone-offset"/>
             <expression>@2012-04-01T00:00+00:00 &lt; @2012-04-01T01:00+00:00</expression>
             <output>true</output>
         </test>
 
-        <test name="DateTimeOrdering_NullInput_ReturnsNull" version="1.5">
+        <test name="DateTimeOrdering_NullInput_ReturnsNull" version="1.4">
             <capability code="timezone-offset"/>
             <!--
               Any comparison involving null → null (null propagation).
@@ -181,11 +181,11 @@
          which carries that offset, so the expected results hold whatever
          offset the evaluation request uses.
          ================================================================ -->
-    <group name="Default timezone offset (evaluation request)" version="1.5">
+    <group name="Default timezone offset (evaluation request)" version="1.4">
         <capability code="timezone-offset"/>
         <capability code="default-timezone-offset-to-request"/>
 
-        <test name="DefaultOffset_LiteralOffsetIsNotNull" version="1.5">
+        <test name="DefaultOffset_LiteralOffsetIsNotNull" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
             <capability code="component-extraction"/>
@@ -197,7 +197,7 @@
             <output>true</output>
         </test>
 
-        <test name="DefaultOffset_LiteralOffsetEqualsNowOffset" version="1.5">
+        <test name="DefaultOffset_LiteralOffsetEqualsNowOffset" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
             <capability code="component-extraction"/>
@@ -206,7 +206,7 @@
             <output>true</output>
         </test>
 
-        <test name="DefaultOffset_ConstructorOffsetEqualsNowOffset" version="1.5">
+        <test name="DefaultOffset_ConstructorOffsetEqualsNowOffset" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
             <capability code="component-extraction"/>
@@ -219,7 +219,7 @@
             <output>true</output>
         </test>
 
-        <test name="DefaultOffset_LiteralEqualsExplicitEvaluationOffset_True" version="1.5">
+        <test name="DefaultOffset_LiteralEqualsExplicitEvaluationOffset_True" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
             <capability code="constructor.datetime"/>
@@ -233,7 +233,7 @@
             <output>true</output>
         </test>
 
-        <test name="DefaultOffset_LiteralBeforeLaterExplicitEvaluationOffset_True" version="1.5">
+        <test name="DefaultOffset_LiteralBeforeLaterExplicitEvaluationOffset_True" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
             <capability code="constructor.datetime"/>
@@ -242,7 +242,7 @@
             <output>true</output>
         </test>
 
-        <test name="DefaultOffset_LiteralAfterEarlierExplicitEvaluationOffset_False" version="1.5">
+        <test name="DefaultOffset_LiteralAfterEarlierExplicitEvaluationOffset_False" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
             <capability code="constructor.datetime"/>
