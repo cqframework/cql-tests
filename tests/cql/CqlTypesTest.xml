@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<tests xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://hl7.org/fhirpath/tests" xsi:schemaLocation="http://hl7.org/fhirpath/tests ../../testSchema/testSchema.xsd"
+<tests xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://hl7.org/fhirpath/tests" xsi:schemaLocation="http://hl7.org/fhirpath/tests ../testSchema.xsd"
 	name="CqlTypesTest" reference="https://cql.hl7.org/09-b-cqlreference.html#types-2" version="1.0">
 	<!-- TODO: Go through this file and flesh out or correct
 	all the bounds checking against the CQL spec. -->
@@ -64,6 +64,37 @@
 		</test>
 		-->
 	</group>
+	<group name="Date" version="1.0">
+		<capability code="types" />
+		<test name="DateProper" version="1.0">
+			<capability code="types" />
+			<expression>@2016-07-07</expression>
+			<output>@2016-07-07</output>
+		</test>
+		<test name="DateYearMonth" version="1.0">
+			<capability code="types" />
+			<!-- CQL supports partial date values: https://cql.hl7.org/09-b-cqlreference.html#date -->
+			<expression>@2014-02</expression>
+			<output>@2014-02</output>
+		</test>
+		<test name="DateYear" version="1.0">
+			<capability code="types" />
+			<!-- The date @2014 represents some day in the year 2014: https://cql.hl7.org/09-b-cqlreference.html#date -->
+			<expression>@2014</expression>
+			<output>@2014</output>
+		</test>
+		<test name="DateMin" version="1.0">
+			<capability code="types" />
+			<!-- CQL supports date values in the range @0001-01-01 to @9999-12-31: https://cql.hl7.org/09-b-cqlreference.html#date -->
+			<expression>@0001-01-01</expression>
+			<output>@0001-01-01</output>
+		</test>
+		<test name="DateMax" version="1.0">
+			<capability code="types" />
+			<expression>@9999-12-31</expression>
+			<output>@9999-12-31</output>
+		</test>
+	</group>
 	<group name="DateTime" version="1.0">
 		<capability code="types" />
 		<test name="DateTimeNull" version="1.0">
@@ -115,6 +146,33 @@
 			<expression>hour from @2015-02-10T is null</expression>
 			<output>true</output>
 		</test>
+		<test name="DateTimeMillisParsing1Digit" version="1.0">
+			<capability code="types" />
+			<capability code="component-extraction"/>
+			<expression>millisecond from @2017-12-21T02:00:00.1</expression>
+			<output>100</output>
+			<!-- ".1" is a fractional second: 0.1 seconds, which is 100 milliseconds, not 1.
+			"fff - A millisecond value, represented as a fractional second (e.g. .1 = 100 milliseconds)"
+			See https://cql.hl7.org/09-b-cqlreference.html#formatting-strings and the ISO-8601 literal format in
+			https://cql.hl7.org/02-authorsguide.html#date-datetime-and-time -->
+		</test>
+		<test name="DateTimeMillisParsing2Digits" version="1.0">
+			<capability code="types" />
+			<capability code="component-extraction"/>
+			<expression>millisecond from @2017-12-21T02:00:00.12</expression>
+			<output>120</output>
+			<!-- ".12" is 0.12 seconds, which is 120 milliseconds.
+			See https://cql.hl7.org/09-b-cqlreference.html#formatting-strings -->
+		</test>
+		<test name="DateTimeMillisParsing4Digits" version="1.0">
+			<capability code="types" />
+			<capability code="component-extraction"/>
+			<expression>millisecond from @2017-12-21T02:00:00.1234</expression>
+			<output>123</output>
+			<!-- ".1234" is 0.1234 seconds, which quantizes to 123 milliseconds, as in TimeMillisParsing.
+			"systems that support more than millisecond precision will need to quantize to the millisecond"
+			See https://cql.hl7.org/05-languagesemantics.html#definitions -->
+		</test>
 	</group>
 	<group name="Decimal" version="1.0">
 		<capability code="types" />
@@ -154,6 +212,30 @@
 	</group>
 	<group name="Interval" version="1.0">
 		<capability code="types" />
+	</group>
+	<group name="Long" version="1.5">
+		<capability code="types" />
+		<capability code="system.long" />
+		<test name="LongProper" version="1.5">
+			<capability code="types" />
+			<capability code="system.long" />
+			<!-- A Long literal is written with an 'L' suffix and may exceed the Integer range: https://cql.hl7.org/09-b-cqlreference.html#long -->
+			<expression>3000000000L</expression>
+			<output>3000000000L</output>
+		</test>
+		<test name="LongMax" version="1.5">
+			<capability code="types" />
+			<capability code="system.long" />
+			<!-- CQL supports long values in the range -2^63 to 2^63-1: https://cql.hl7.org/09-b-cqlreference.html#long -->
+			<expression>9223372036854775807L</expression>
+			<output>9223372036854775807L</output>
+		</test>
+		<test name="LongUpperBoundExcept" version="1.5">
+			<capability code="types" />
+			<capability code="system.long" />
+			<!-- 2^63 falls above the accepted upper bound of 2^63-1 for Long: https://cql.hl7.org/09-b-cqlreference.html#long -->
+			<expression invalid="true">9223372036854775808L</expression>
+		</test>
 	</group>
 	<group name="Quantity" version="1.0">
 		<capability code="types" />
@@ -208,6 +290,22 @@
 			<expression>@T23:59:59.10000</expression>
 			<output>@T23:59:59.100</output>
 			<!-- ".10000" in the time literal means "0.10000 seconds". -->
+		</test>
+		<test name="TimeMillisParsing1Digit" version="1.0">
+			<capability code="types" />
+			<expression>@T23:59:59.1</expression>
+			<output>@T23:59:59.100</output>
+			<!-- ".1" is a fractional second: 0.1 seconds, which is 100 milliseconds, not 1.
+			"fff - A millisecond value, represented as a fractional second (e.g. .1 = 100 milliseconds)"
+			See https://cql.hl7.org/09-b-cqlreference.html#formatting-strings and the ISO-8601 literal format in
+			https://cql.hl7.org/02-authorsguide.html#date-datetime-and-time -->
+		</test>
+		<test name="TimeMillisParsing2Digits" version="1.0">
+			<capability code="types" />
+			<expression>@T23:59:59.12</expression>
+			<output>@T23:59:59.120</output>
+			<!-- ".12" is 0.12 seconds, which is 120 milliseconds.
+			See https://cql.hl7.org/09-b-cqlreference.html#formatting-strings -->
 		</test>
 		<test name="TimeProper" version="1.0">
 			<capability code="types" />
