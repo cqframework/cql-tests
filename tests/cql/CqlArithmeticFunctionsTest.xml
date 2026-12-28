@@ -857,15 +857,27 @@
 			<expression>Power(null as Integer, null as Integer)</expression>
 			<output>null</output>
 		</test>
-		<test name="Power0To0" version="1.0">
+		<test name="Power0To0" version="1.0" versionTo="1.5.3">
+			<expression>Power(0, 0)</expression>
+			<output>1</output>
+		</test>
+		<test name="Power0To0Decimal" version="2.0">
 			<expression>Power(0, 0)</expression>
 			<output type="decimal">1</output>
 		</test>
-		<test name="Power2To2" version="1.0">
+		<test name="Power2To2" version="1.0" versionTo="1.5.3">
+			<expression>Power(2, 2)</expression>
+			<output>4</output>
+		</test>
+		<test name="Power2To2Decimal" version="2.0">
 			<expression>Power(2, 2)</expression>
 			<output type="decimal">4</output>
 		</test>
-		<test name="PowerNeg2To2" version="1.0">
+		<test name="PowerNeg2To2" version="1.0" versionTo="1.5.3">
+			<expression>Power(-2, 2)</expression>
+			<output>4</output>
+		</test>
+		<test name="PowerNeg2To2Decimal" version="2.0">
 			<expression>Power(-2, 2)</expression>
 			<output type="decimal">4</output>
 		</test>
@@ -873,7 +885,12 @@
 			<expression>Power(2, -2)</expression>
 			<output>0.25</output>
 		</test>
-		<test name="Power2LTo2L" version="1.5">
+		<test name="Power2LTo2L" version="1.5" versionTo="1.5.3">
+			<capability code="system.long"/>
+			<expression>Power(2L, 2L)</expression>
+			<output>4L</output>
+		</test>
+		<test name="Power2LTo2LDecimal" version="2.0">
 			<capability code="system.long"/>
 			<expression>Power(2L, 2L)</expression>
 			<output type="decimal">4</output>
@@ -898,11 +915,20 @@
 			<expression>Power(2, 2.0)</expression>
 			<output>4.0</output>
 		</test>
-		<test name="Power2To4" version="1.0">
+		<test name="Power2To4" version="1.0" versionTo="1.5.3">
+			<expression>2^4</expression>
+			<output>16</output>
+		</test>
+		<test name="Power2To4Decimal" version="2.0">
 			<expression>2^4</expression>
 			<output type="decimal">16</output>
 		</test>
-		<test name="Power2LTo3L" version="1.5">
+		<test name="Power2LTo3L" version="1.5" versionTo="1.5.3">
+			<capability code="system.long"/>
+			<expression>2L^3L</expression>
+			<output>8L</output>
+		</test>
+		<test name="Power2LTo3LDecimal" version="2.0">
 			<capability code="system.long"/>
 			<expression>2L^3L</expression>
 			<output type="decimal">8</output>
@@ -965,12 +991,12 @@
 		<test name="RoundPos2D5" version="1.0">
 			<!-- traditional rounding: 2.5 rounds away from zero to 3, not banker's 2 -->
 			<expression>Round(2.5)</expression>
-			<output>3.0</output>
+			<output type="decimal">3</output>
 		</test>
 		<test name="RoundNullPrecision" version="1.0">
 			<!-- null precision is treated as 0 per https://cql.hl7.org/09-b-cqlreference.html#round -->
 			<expression>Round(3.14159, null)</expression>
-			<output>3.0</output>
+			<output type="decimal">3</output>
 		</test>
 	</group>
 	<group name="Subtract" version="1.0">
