@@ -1021,13 +1021,21 @@
 			<output>true</output>
 		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#power -->
-		<test name="IntegerPower" version="1.0">
+		<test name="IntegerPower" version="1.0" versionTo="1.5.3">
 			<expression>2^3</expression>
 			<output>8</output>
 		</test>
-		<test name="IntegerPowerFun" version="1.0">
+		<test name="IntegerPowerDecimal" version="2.0">
+			<expression>2^3</expression>
+			<output type="decimal">8</output>
+		</test>
+		<test name="IntegerPowerFun" version="1.0" versionTo="1.5.3">
 			<expression>Power(2, 3)</expression>
 			<output>8</output>
+		</test>
+		<test name="IntegerPowerFunDecimal" version="2.0">
+			<expression>Power(2, 3)</expression>
+			<output type="decimal">8</output>
 		</test>
 		<test name="DecimalPower" version="1.0">
 			<expression>2.5^2.0</expression>
@@ -1414,7 +1422,7 @@
 		</test>
 		<test name="DecimalTruncatedDivide" version="1.0">
 			<expression>4.14 div 2.06</expression>
-			<output>2</output>
+			<output type="decimal">2</output>
 		</test>
 		<test name="TruncatedDivideIsNull" version="1.0">
 			<expression>3 div null</expression>

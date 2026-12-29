@@ -188,7 +188,6 @@
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#product -->
 		<test name="ProductAllNullsIsNull" version="1.5">
 			<capability code="aggregate-functions"/>
-			<capability code="system.long"/>
 			<expression>Product({ null as Quantity, null as Quantity, null as Quantity })</expression>
 			<output>null</output>
 		</test>
