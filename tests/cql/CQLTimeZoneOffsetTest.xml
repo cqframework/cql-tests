@@ -34,14 +34,14 @@
 
         <test name="TimezoneOffset_ExplicitUTC_IsZero" version="1.4">
             <capability code="timezone-offset"/>
-            <capability code="component-extraction"/>
+            <capability code="date-and-time-operators.from"/>
             <expression>timezoneoffset from @2012-04-01T00:00Z</expression>
             <output>0.0</output>
         </test>
 
         <test name="TimezoneOffset_ExplicitPlusZero_IsZero" version="1.4">
             <capability code="timezone-offset"/>
-            <capability code="component-extraction"/>
+            <capability code="date-and-time-operators.from"/>
             <!--
               +00:00 and Z are equivalent; both return 0.0.
             -->
@@ -51,14 +51,14 @@
 
         <test name="TimezoneOffset_ExplicitPositiveWholeHour" version="1.4">
             <capability code="timezone-offset"/>
-            <capability code="component-extraction"/>
+            <capability code="date-and-time-operators.from"/>
             <expression>timezoneoffset from @2012-04-01T00:00+05:00</expression>
             <output>5.0</output>
         </test>
 
         <test name="TimezoneOffset_ExplicitPositiveHalfHour" version="1.4">
             <capability code="timezone-offset"/>
-            <capability code="component-extraction"/>
+            <capability code="date-and-time-operators.from"/>
             <!--
               +05:30 = 5 + 30/60 = 5.5 decimal hours.
             -->
@@ -68,14 +68,14 @@
 
         <test name="TimezoneOffset_ExplicitNegativeWholeHour" version="1.4">
             <capability code="timezone-offset"/>
-            <capability code="component-extraction"/>
+            <capability code="date-and-time-operators.from"/>
             <expression>timezoneoffset from @2012-04-01T00:00-05:00</expression>
             <output>-5.0</output>
         </test>
 
         <test name="TimezoneOffset_ExplicitNegativeHalfHour" version="1.4">
             <capability code="timezone-offset"/>
-            <capability code="component-extraction"/>
+            <capability code="date-and-time-operators.from"/>
             <!--
               -09:30 = -(9 + 30/60) = -9.5 decimal hours.
             -->
@@ -85,28 +85,28 @@
 
         <test name="TimezoneOffset_NullDateTime_ReturnsNull" version="1.4">
             <capability code="timezone-offset"/>
-            <capability code="component-extraction"/>
+            <capability code="date-and-time-operators.from"/>
             <expression>timezoneoffset from (null as DateTime)</expression>
             <output>null</output>
         </test>
 
         <test name="TimezoneOffset_UTCandPlusZero_Equal" version="1.4">
             <capability code="timezone-offset"/>
-            <capability code="component-extraction"/>
+            <capability code="date-and-time-operators.from"/>
             <expression>(timezoneoffset from @2012-04-01T00:00Z) = (timezoneoffset from @2012-04-01T00:00+00:00)</expression>
             <output>true</output>
         </test>
 
         <test name="TimezoneOffset_PositiveGreaterThanNegative_True" version="1.4">
             <capability code="timezone-offset"/>
-            <capability code="component-extraction"/>
+            <capability code="date-and-time-operators.from"/>
             <expression>(timezoneoffset from @2012-04-01T00:00+05:00) > (timezoneoffset from @2012-04-01T00:00-05:00)</expression>
             <output>true</output>
         </test>
 
         <test name="TimezoneOffset_ArithmeticOnExtractedOffsets" version="1.4">
             <capability code="timezone-offset"/>
-            <capability code="component-extraction"/>
+            <capability code="date-and-time-operators.from"/>
             <!--
               5.5 + (-5.0) = 0.5 (decimal-hour arithmetic on extracted offsets).
             -->
@@ -188,7 +188,7 @@
         <test name="DefaultOffset_LiteralOffsetIsNotNull" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
-            <capability code="component-extraction"/>
+            <capability code="date-and-time-operators.from"/>
             <!--
               The literal has no offset, so it takes the evaluation request's
               offset; extracting it returns that offset, not null.
@@ -200,8 +200,8 @@
         <test name="DefaultOffset_LiteralOffsetEqualsNowOffset" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
-            <capability code="component-extraction"/>
-            <capability code="function.Now"/>
+            <capability code="date-and-time-operators.from"/>
+            <capability code="date-and-time-operators.now"/>
             <expression>(timezoneoffset from @2012-04-01T00:00) = (timezoneoffset from Now())</expression>
             <output>true</output>
         </test>
@@ -209,9 +209,9 @@
         <test name="DefaultOffset_ConstructorOffsetEqualsNowOffset" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
-            <capability code="component-extraction"/>
-            <capability code="constructor.datetime"/>
-            <capability code="function.Now"/>
+            <capability code="date-and-time-operators.from"/>
+            <capability code="date-and-time-operators.datetime"/>
+            <capability code="date-and-time-operators.now"/>
             <!--
               The DateTime constructor defaults the timezone offset the same way.
             -->
@@ -222,8 +222,8 @@
         <test name="DefaultOffset_LiteralEqualsExplicitEvaluationOffset_True" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
-            <capability code="constructor.datetime"/>
-            <capability code="function.Now"/>
+            <capability code="date-and-time-operators.datetime"/>
+            <capability code="date-and-time-operators.now"/>
             <!--
               The right side states the evaluation request's offset explicitly.
               Both sides are at millisecond precision, so they are the same
@@ -236,8 +236,8 @@
         <test name="DefaultOffset_LiteralBeforeLaterExplicitEvaluationOffset_True" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
-            <capability code="constructor.datetime"/>
-            <capability code="function.Now"/>
+            <capability code="date-and-time-operators.datetime"/>
+            <capability code="date-and-time-operators.now"/>
             <expression>@2012-04-01T00:00:00.000 &lt; DateTime(2012, 4, 1, 1, 0, 0, 0, timezoneoffset from Now())</expression>
             <output>true</output>
         </test>
@@ -245,8 +245,8 @@
         <test name="DefaultOffset_LiteralAfterEarlierExplicitEvaluationOffset_False" version="1.4">
             <capability code="timezone-offset"/>
             <capability code="default-timezone-offset-to-request"/>
-            <capability code="constructor.datetime"/>
-            <capability code="function.Now"/>
+            <capability code="date-and-time-operators.datetime"/>
+            <capability code="date-and-time-operators.now"/>
             <expression>@2012-04-01T01:00:00.000 &lt; DateTime(2012, 4, 1, 0, 0, 0, 0, timezoneoffset from Now())</expression>
             <output>false</output>
         </test>
