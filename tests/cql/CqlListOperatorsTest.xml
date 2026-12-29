@@ -726,6 +726,12 @@
 			<expression>{ 1, 3 } includes { 1, 3, 5 }</expression>
 			<output>false</output>
 		</test>
+		<!-- 2.0 states the null rules for the list-singleton overload; 1.5.3 names this example IsNull. -->
+		<test name="IncludesNullIsTrue" version="2.0">
+			<capability code="list-operators" />
+			<expression>{ 1, 3, 5, null } includes null</expression>
+			<output>true</output>
+		</test>
 	</group>
 	<group name="IncludedIn" version="1.0">
 		<capability code="list-operators" />
@@ -794,6 +800,12 @@
 			<capability code="list-operators" />
 			<expression>{ 1, 3, 5 } included in { 1, 3 }</expression>
 			<output>false</output>
+		</test>
+		<!-- 1.5.3 says the singleton overload "will return null if the first argument is null"; 2.0 changed this. -->
+		<test name="NullIncludedInIsTrue" version="2.0">
+			<capability code="list-operators" />
+			<expression>null included in { 1, 3, 5, null }</expression>
+			<output>true</output>
 		</test>
 	</group>
 	<group name="Indexer" version="1.0">
@@ -1570,6 +1582,12 @@
 			<capability code="list-operators" />
 			<expression>{ 1, 3, 5 } properly included in { 1, 3, 5 }</expression>
 			<output>false</output>
+		</test>
+		<!-- The 2.0 example. 1.5.3 uses { 1, 3, 5 } in its example, but its text gives true for this list: null elements are considered equal, and null is not the only element. -->
+		<test name="ProperlyIncludedInIsAlsoTrue" version="1.5">
+			<capability code="list-operators" />
+			<expression>null properly included in { 1, 3, 5, null }</expression>
+			<output>true</output>
 		</test>
 	</group>
 	<group name="SingletonFrom" version="1.0">
