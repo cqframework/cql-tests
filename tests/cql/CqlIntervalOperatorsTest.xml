@@ -1183,7 +1183,13 @@
 	</group>
 	<group name="MeetsAfter" version="1.0">
 		<capability code="interval-operators"/>
-		<test name="TestMeetsAfterNull" version="1.0">
+		<test name="TestMeetsAfterNull" version="1.0" versionTo="1.4">
+			<capability code="interval-operators"/>
+			<!-- Through 1.4, an open null boundary is unknown, and computations involving it "will result in null" (Logical Specification, Interval). From 1.5, see TestMeetsAfterOpenNullFalse. -->
+			<expression>Interval(null, 5] meets after Interval[11, null)</expression>
+			<output>null</output>
+		</test>
+		<test name="TestMeetsAfterOpenNullFalse" version="1.5">
 			<capability code="interval-operators"/>
 			<!-- An open null boundary is an uncertainty: the start of Interval(null, 5] is at most 5 and the end of Interval[11, null) is at least 11, so the first interval can't start immediately after the second ends: https://cql.hl7.org/09-b-cqlreference.html#start, https://cql.hl7.org/09-b-cqlreference.html#end, https://cql.hl7.org/09-b-cqlreference.html#meets -->
 			<expression>Interval(null, 5] meets after Interval[11, null)</expression>
