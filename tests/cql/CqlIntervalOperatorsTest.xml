@@ -997,6 +997,38 @@
 			<expression>@2026-01-01T00:00:00.001 in Interval(@2026-01-01T00:00:00.000, @2026-01-02T00:00:00.000)</expression>
 			<output>true</output>
 		</test>
+		<!-- A point given to the second, on the boundary of an interval given to the millisecond. Seconds and milliseconds are a single precision, so missing milliseconds compare as 0: https://cql.hl7.org/09-b-cqlreference.html#greater-or-equal and #less-or-equal (from 1.4). -->
+		<test name="DateTimeInSecondPrecisionAtMillisecondStart" version="1.4">
+			<capability code="interval-operators"/>
+			<expression>@2024-01-01T00:00:00 in Interval[@2024-01-01T00:00:00.000, @2024-12-31T23:59:59.999]</expression>
+			<output>true</output>
+		</test>
+		<test name="DateTimeInSecondPrecisionAtMillisecondEnd" version="1.4">
+			<capability code="interval-operators"/>
+			<expression>@2024-12-31T23:59:59 in Interval[@2024-01-01T00:00:00.000, @2024-12-31T23:59:59.999]</expression>
+			<output>true</output>
+		</test>
+		<!-- A point given to the day, on the first or last day of the interval. The boundary has an hour and the point does not, so "the comparison stops and the result is null": https://cql.hl7.org/09-b-cqlreference.html#greater-or-equal and #less-or-equal. Day precision stops before the hour. -->
+		<test name="DateTimeInDayPrecisionAtMillisecondStart" version="1.0">
+			<capability code="interval-operators"/>
+			<expression>@2024-01-01T in Interval[@2024-01-01T00:00:00.000, @2024-12-31T23:59:59.999]</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeInDayPrecisionAtMillisecondEnd" version="1.0">
+			<capability code="interval-operators"/>
+			<expression>@2024-12-31T in Interval[@2024-01-01T00:00:00.000, @2024-12-31T23:59:59.999]</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDuringDayOfDayPrecisionAtMillisecondStart" version="1.0">
+			<capability code="interval-operators"/>
+			<expression>@2024-01-01T during day of Interval[@2024-01-01T00:00:00.000, @2024-12-31T23:59:59.999]</expression>
+			<output>true</output>
+		</test>
+		<test name="DateTimeDuringDayOfDayPrecisionAtMillisecondEnd" version="1.0">
+			<capability code="interval-operators"/>
+			<expression>@2024-12-31T during day of Interval[@2024-01-01T00:00:00.000, @2024-12-31T23:59:59.999]</expression>
+			<output>true</output>
+		</test>
 	</group>
 	<group name="Includes" version="1.0">
 		<capability code="interval-operators"/>
