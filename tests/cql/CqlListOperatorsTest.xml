@@ -56,14 +56,15 @@
 			<expression>({ @2012-01-02, @2012-01, @2012, @2012-01-01 }) S sort desc</expression>
 			<output>{ @2012-01-02, @2012-01-01, @2012-01, @2012 }</output>
 		</test>
+		<!-- The inputs are in different orders, so that an engine without a rule for times whose comparison is null is less likely to pass both tests because of its sort algorithm. -->
 		<test name="SortTimesMixedPrecisionAsc" version="1.0">
 			<capability code="list-operators" />
-			<expression>({ @T10:30, @T10:00, @T10, @T10:15 }) S sort asc</expression>
+			<expression>({ @T10:00, @T10, @T10:30, @T10:15 }) S sort asc</expression>
 			<output>{ @T10, @T10:00, @T10:15, @T10:30 }</output>
 		</test>
 		<test name="SortTimesMixedPrecisionDesc" version="1.0">
 			<capability code="list-operators" />
-			<expression>({ @T10:30, @T10:00, @T10, @T10:15 }) S sort desc</expression>
+			<expression>({ @T10:30, @T10, @T10:15, @T10:00 }) S sort desc</expression>
 			<output>{ @T10:30, @T10:15, @T10:00, @T10 }</output>
 		</test>
 		<!-- Nulls are lower than any non-null value: https://cql.hl7.org/02-authorsguide.html#sorting -->
