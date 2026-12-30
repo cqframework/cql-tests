@@ -353,59 +353,28 @@
 			<expression>-Power(10,-7)</expression>
 			<output>-0.0000001</output>
 		</test>
-		<test name="DecimalTenthStep" version="1.0">
+		<!-- Literals at the limits that every implementation must support: 28 digits of precision and 8 digits of scale.
+		Implementations may support more precise values, so literals beyond these limits are not tested.
+		See https://github.com/cqframework/cql-tests/issues/153 -->
+		<test name="DecimalOneStepLiteral" version="1.0">
 			<capability code="literals"/>
-			<expression invalid="true">0.000000001</expression>
-			<!-- TODO: Fix Engine to either raise an error on this input or to round this input. -->
-			<!-- EXPECT: Either some error saying the literal uses more
-			precision than the Decimal step size, or round to a whole step. -->
+			<expression>0.00000001</expression>
+			<output>0.00000001</output>
 		</test>
-		<test name="DecimalPosTenthStep" version="1.0">
+		<test name="DecimalNegOneStepLiteral" version="1.0">
 			<capability code="literals"/>
-			<expression invalid="true">+0.000000001</expression>
-			<!-- TODO: Fix Engine to either raise an error on this input or to round this input. -->
-			<!-- EXPECT: Either some error saying the literal uses more
-			precision than the Decimal step size, or round to a whole step. -->
+			<expression>-0.00000001</expression>
+			<output>-0.00000001</output>
 		</test>
-		<test name="DecimalNegTenthStep" version="1.0">
+		<test name="DecimalMaxLiteral" version="1.0">
 			<capability code="literals"/>
-			<expression invalid="true">-0.000000001</expression>
-			<!-- TODO: Fix Engine to either raise an error on this input or to round this input. -->
-			<!-- EXPECT: Either some error saying the literal uses more
-			precision than the Decimal step size, or round to a whole step. -->
+			<expression>99999999999999999999.99999999</expression>
+			<output>99999999999999999999.99999999</output>
 		</test>
-		<test name="Decimal10Pow28ToZeroOneStepDecimalMaxValue" version="1.0">
+		<test name="DecimalMinLiteral" version="1.0">
 			<capability code="literals"/>
-			<expression>10*1000000000000000000000000000.00000000-0.00000001</expression>
-			<output>9999999999999999999999999999.99999999</output>
-		</test>
-		<test name="DecimalPos10Pow28ToZeroOneStepDecimalMaxValue" version="1.0">
-			<capability code="literals"/>
-			<expression>+10*1000000000000000000000000000.00000000-0.00000001</expression>
-			<output>9999999999999999999999999999.99999999</output>
-		</test>
-		<test name="DecimalNeg10Pow28ToZeroOneStepDecimalMinValue" version="1.0">
-			<capability code="literals"/>
-			<expression>-10*1000000000000000000000000000.00000000+0.00000001</expression>
-			<output>-9999999999999999999999999999.99999999</output>
-		</test>
-		<test name="Decimal10Pow28" version="1.0">
-			<capability code="literals"/>
-			<expression invalid="true">10000000000000000000000000000.00000000</expression>
-			<!-- TODO: Fix Engine to raise an error on this input. -->
-			<!-- EXPECT: Some error saying the literal is a greater magnitude than a Decimal supports. -->
-		</test>
-		<test name="DecimalPos10Pow28" version="1.0">
-			<capability code="literals"/>
-			<expression invalid="true">+10000000000000000000000000000.00000000</expression>
-			<!-- TODO: Fix Engine to raise an error on this input. -->
-			<!-- EXPECT: Some error saying the literal is a greater magnitude than a Decimal supports. -->
-		</test>
-		<test name="DecimalNeg10Pow28" version="1.0">
-			<capability code="literals"/>
-			<expression invalid="true">-10000000000000000000000000000.00000000</expression>
-			<!-- TODO: Fix Engine to raise an error on this input. -->
-			<!-- EXPECT: Some error saying the literal is a greater magnitude than a Decimal supports. -->
+			<expression>-99999999999999999999.99999999</expression>
+			<output>-99999999999999999999.99999999</output>
 		</test>
 	</group>
 	<!-- CQL spec section 3.1.3 Literals:
