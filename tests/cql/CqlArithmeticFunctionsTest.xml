@@ -316,6 +316,11 @@
 			<expression>2.2 / 0</expression>
 			<output>null</output>
 		</test>
+		<test name="DivideDecimalUnderflowIsNotZero" version="1.0">
+			<!-- The result is closer to 0 than the smallest required Decimal, so it underflows and is null, or is the exact value if the implementation supports it. It is not 0. -->
+			<expression>Coalesce(1.0 / 1000000000.0, 1.0) &gt; 0.0</expression>
+			<output>true</output>
+		</test>
 	</group>
 	<group name="Floor" version="1.0">
 		<capability code="precision-operators-for-decimal-and-date-time-types"/>
@@ -792,6 +797,11 @@
 			<expression>(maximum Integer) * 2</expression>
 			<output>null</output>
 		</test>
+		<test name="MultiplyDecimalUnderflowIsNotZero" version="1.0">
+			<!-- The result is closer to 0 than the smallest required Decimal, so it underflows and is null, or is the exact value if the implementation supports it. It is not 0. -->
+			<expression>Coalesce(0.0001 * 0.00001, 1.0) &gt; 0.0</expression>
+			<output>true</output>
+		</test>
 	</group>
 	<group name="Negate" version="1.0">
 		<capability code="arithmetic-operators"/>
@@ -1088,6 +1098,11 @@
 			<capability code="arithmetic-operators" />
 			<expression>2.5^null</expression>
 			<output>null</output>
+		</test>
+		<test name="PowerDecimalUnderflowIsNotZero" version="1.0">
+			<!-- The result is closer to 0 than the smallest required Decimal, so it underflows and is null, or is the exact value if the implementation supports it. It is not 0. -->
+			<expression>Coalesce(Power(0.001, 3.0), 1.0) &gt; 0.0</expression>
+			<output>true</output>
 		</test>
 	</group>
 	<group name="Round" version="1.0">
