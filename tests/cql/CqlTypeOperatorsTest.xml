@@ -20,6 +20,29 @@
 			<output>@2014-01-01T</output>
 		</test>
 	</group>
+	<group name="CanConvertQuantity" version="1.4" reference="https://cql.hl7.org/09-b-cqlreference.html#canconvertquantity">
+		<capability code="type-operators" />
+		<!-- "The CanConvertQuantity operator returns true if the Quantity is or can be converted to an equivalent Quantity with the given Unit. Otherwise, the result is false. Note that implementations are not required to support quantity conversion, and so may return false, even if the conversion is valid. ... If either argument is null, the result is null." -->
+		<test name="CanConvertQuantityTrue" version="1.4">
+			<capability code="ucum-unit-conversion-support"/>
+			<expression>CanConvertQuantity(5 'mg', 'g')</expression>
+			<output>true</output>
+		</test>
+		<test name="CanConvertQuantitySameUnitTrue" version="1.4">
+			<!-- "is or can be converted": a Quantity already in the unit -->
+			<expression>CanConvertQuantity(5 'mg', 'mg')</expression>
+			<output>true</output>
+		</test>
+		<test name="CanConvertQuantityFalse" version="1.4">
+			<!-- 'mg' and 'cm' have different dimensions, so no implementation can convert them -->
+			<expression>CanConvertQuantity(5 'mg', 'cm')</expression>
+			<output>false</output>
+		</test>
+		<test name="CanConvertQuantityNull" version="1.4">
+			<expression>CanConvertQuantity(null as Quantity, 'g')</expression>
+			<output>null</output>
+		</test>
+	</group>
 	<group name="Convert" version="1.0">
 		<capability code="type-operators" />
 		<test name="IntegerToDecimal" version="1.0">
@@ -50,6 +73,30 @@
 		<test name="StringToDateTimeMalformed" version="1.0">
 			<capability code="type-operators" />
 			<expression>convert '2014/01/01' to DateTime</expression>
+			<output>null</output>
+		</test>
+	</group>
+	<group name="ConvertQuantity" version="1.4" reference="https://cql.hl7.org/09-b-cqlreference.html#convertquantity">
+		<capability code="type-operators" />
+		<!-- "If the unit of the input quantity is or can be converted to the target unit, the result is an equivalent Quantity with the target unit. Otherwise, the result is null. Note that implementations are not required to support quantity conversion. ... If either argument is null, the result is null." -->
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#convertquantity -->
+		<test name="ConvertQuantity" version="1.4">
+			<capability code="ucum-unit-conversion-support"/>
+			<expression>ConvertQuantity(5 'mg', 'g')</expression>
+			<output>0.005 'g'</output>
+		</test>
+		<test name="ConvertSyntax" version="1.4">
+			<capability code="ucum-unit-conversion-support"/>
+			<expression>convert 5 'mg' to 'g'</expression>
+			<output>0.005 'g'</output>
+		</test>
+		<test name="ConvertQuantityNotConvertible" version="1.4">
+			<capability code="ucum-unit-conversion-support"/>
+			<expression>ConvertQuantity(5 'mg', 'cm')</expression>
+			<output>null</output>
+		</test>
+		<test name="ConvertQuantityNull" version="1.4">
+			<expression>ConvertQuantity(null as Quantity, 'g')</expression>
 			<output>null</output>
 		</test>
 	</group>
@@ -125,6 +172,17 @@
 			<capability code="type-operators" />
 			<expression>{ 'a', 'b' } is List&lt;Any&gt;</expression>
 			<output>true</output>
+		</test>
+		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#is -->
+		<test name="NullIsFalse" version="1.0">
+			<capability code="type-operators" />
+			<expression>null is Integer</expression>
+			<output>false</output>
+		</test>
+		<test name="NullAsIsFalse" version="1.0">
+			<capability code="type-operators" />
+			<expression>(null as Integer) is Integer</expression>
+			<output>false</output>
 		</test>
 	</group>
 	<group name="ToBoolean" version="1.0">
@@ -253,6 +311,72 @@
 			<expression>ToDate('2014/01/01')</expression>
 			<output>null</output>
 		</test>
+		<test name="ToDateIgnoresTimeExample" version="1.5">
+			<capability code="type-operators" />
+			<!-- The Reference's example: the time portion of a datetime formatted string is ignored: https://cql.hl7.org/09-b-cqlreference.html#todate -->
+			<expression>ToDate('2014-01-01T12:30:00')</expression>
+			<output>@2014-01-01</output>
+		</test>
+		<test name="ToDateIgnoresTimeAndOffset" version="1.5">
+			<capability code="type-operators" />
+			<!-- The time portion, including the offset, is ignored, so the date is not shifted to another offset -->
+			<expression>ToDate('2014-01-01T23:30:00-05:00')</expression>
+			<output>@2014-01-01</output>
+		</test>
+		<test name="ToDateInvalidTime" version="1.5">
+			<capability code="type-operators" />
+			<!-- The string must be interpretable as a valid value, so an invalid time portion gives null: https://cql.hl7.org/09-b-cqlreference.html#todate -->
+			<expression>ToDate('2014-01-01T25:00:00')</expression>
+			<output>null</output>
+		</test>
+		<test name="ToDateInvalidMonth" version="1.5">
+			<capability code="type-operators" />
+			<!-- A correctly formatted string that does not represent a valid date gives null: https://cql.hl7.org/09-b-cqlreference.html#todate -->
+			<expression>ToDate('2014-13-01')</expression>
+			<output>null</output>
+		</test>
+		<test name="ToDateNoTimeAfterT" version="1.5">
+			<capability code="type-operators" />
+			<!-- A 'T' with no time after it is not a datetime formatted string -->
+			<expression>ToDate('2014-01-01T')</expression>
+			<output>null</output>
+		</test>
+	</group>
+	<group name="ConvertsToDate" version="1.5">
+		<capability code="type-operators" />
+		<test name="ConvertsToDateString" version="1.5">
+			<capability code="type-operators" />
+			<expression>ConvertsToDate('2014-01-01')</expression>
+			<output>true</output>
+		</test>
+		<test name="ConvertsToDateIgnoresTime" version="1.5">
+			<capability code="type-operators" />
+			<!-- ConvertsToDate supports the conversions ToDate does, including datetime formatted strings: https://cql.hl7.org/09-b-cqlreference.html#convertstodate -->
+			<expression>ConvertsToDate('2014-01-01T12:30:00')</expression>
+			<output>true</output>
+		</test>
+		<test name="ConvertsToDateInvalidTime" version="1.5">
+			<capability code="type-operators" />
+			<!-- A string that does not represent a valid value gives false: https://cql.hl7.org/09-b-cqlreference.html#convertstodate -->
+			<expression>ConvertsToDate('2014-01-01T25:00:00')</expression>
+			<output>false</output>
+		</test>
+		<test name="ConvertsToDateMalformed" version="1.5">
+			<capability code="type-operators" />
+			<expression>ConvertsToDate('2014/01/01')</expression>
+			<output>false</output>
+		</test>
+		<test name="ConvertsToDateFromDateTime" version="1.5">
+			<capability code="type-operators" />
+			<!-- A DateTime can be converted to a Date, as ToDate converts one: https://cql.hl7.org/09-b-cqlreference.html#convertstodate -->
+			<expression>ConvertsToDate(DateTime(2014, 01, 01, 12, 30, 0, 0))</expression>
+			<output>true</output>
+		</test>
+		<test name="ConvertsToDateNull" version="1.5">
+			<capability code="type-operators" />
+			<expression>ConvertsToDate(null as String)</expression>
+			<output>null</output>
+		</test>
 	</group>
 	<group name="ToDateTime" version="1.0">
 		<capability code="type-operators" />
@@ -289,6 +413,27 @@
 		<test name="ToDateTimeMalformed" version="1.0">
 			<capability code="type-operators" />
 			<expression>ToDateTime('2014/01/01T12:05:05.955Z')</expression>
+			<output>null</output>
+		</test>
+		<test name="ToDateTimeHourOnly" version="1.0">
+			<capability code="type-operators" />
+			<expression>ToDateTime('2014-01-01T12')</expression>
+			<output>@2014-01-01T12</output>
+		</test>
+		<test name="ToDateTimeNoTimeAfterT" version="1.0">
+			<capability code="type-operators" />
+			<!-- ToDateTime expects an ISO 8601 datetime string (https://cql.hl7.org/09-b-cqlreference.html#todatetime), where the "T" begins a time of at least an hour (RFC 3339 section 5.6). '2014-01-01T' is valid as the CQL literal @2014-01-01T, but not as an ISO 8601 string, so "the input string is not formatted correctly" and the result is null. -->
+			<expression>ToDateTime('2014-01-01T')</expression>
+			<output>null</output>
+		</test>
+		<test name="ToDateTimeOffsetNoTimeAfterT" version="1.0">
+			<capability code="type-operators" />
+			<expression>ToDateTime('2014-01-01T-05:00')</expression>
+			<output>null</output>
+		</test>
+		<test name="ToDateTimeZNoTimeAfterT" version="1.0">
+			<capability code="type-operators" />
+			<expression>ToDateTime('2014-01-01TZ')</expression>
 			<output>null</output>
 		</test>
 		<test name="ToDateTimeDate" version="1.0">
@@ -437,17 +582,17 @@
 		<test name="ToTime2" version="1.4">
 			<capability code="type-operators" />
 			<expression>ToTime('T14:30:00.0+05:30')</expression>
-			<output>@T14:30:00.000</output>
+			<output>null</output>
 		</test>
 		<test name="ToTime3" version="1.4">
 			<capability code="type-operators" />
 			<expression>ToTime('T14:30:00.0-05:45')</expression>
-			<output>@T14:30:00.000</output>
+			<output>null</output>
 		</test>
 		<test name="ToTime4" version="1.4">
 			<capability code="type-operators" />
 			<expression>ToTime('T14:30:00.0Z')</expression>
-			<output>@T14:30:00.000</output>
+			<output>null</output>
 		</test>
 		<test name="ToTimeMalformed" version="1.4">
 			<capability code="type-operators" />
