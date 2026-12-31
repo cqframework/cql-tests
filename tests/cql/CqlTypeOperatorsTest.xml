@@ -665,6 +665,27 @@
 			<expression>ToString(5.5 'cm')</expression>
 			<output>'5.5 \'cm\''</output>
 		</test>
+		<test name="DecimalStringRoundTrip" version="1.3">
+			<capability code="type-operators" />
+			<expression>ToString(ToDecimal('1.00'))</expression>
+			<output>'1.00'</output>
+		</test>
+		<test name="QuantityStringRoundTrip" version="1.3">
+			<capability code="type-operators" />
+			<expression>ToString(ToQuantity('5 \'km\''))</expression>
+			<output>'5 \'km\''</output>
+		</test>
+		<test name="QuantityCalendarUnitToString" version="2.0">
+			<capability code="type-operators" />
+			<!-- Calendar duration units are not quoted, so they can be told apart from UCUM units -->
+			<expression>ToString(4 days)</expression>
+			<output>'4 days'</output>
+		</test>
+		<test name="QuantityCalendarUnitStringRoundTrip" version="2.0">
+			<capability code="type-operators" />
+			<expression>ToString(ToQuantity('4 days'))</expression>
+			<output>'4 days'</output>
+		</test>
 		<test name="BooleanTrueToString" version="1.4">
 			<capability code="type-operators" />
 			<expression>ToString(true)</expression>
