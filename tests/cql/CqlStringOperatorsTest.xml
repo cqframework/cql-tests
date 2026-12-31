@@ -534,8 +534,14 @@
 		</test>
 		<test name="ReplaceMatchesSpaces" version="1.0">
 			<capability code="string-operators" />
-			<expression>ReplaceMatches('All that glitters is not gold', '\\s', '\\$')</expression>
-			<output>'All$that$glitters$is$not$gold'</output>
+			<expression>ReplaceMatches('All that glitters is not gold', '\\s', '_')</expression>
+			<output>'All_that_glitters_is_not_gold'</output>
+		</test>
+		<test name="ReplaceMatchesGroupReference" version="1.0">
+			<capability code="string-operators" />
+			<!-- "The substitution string may refer to identified match groups in the regular expression": https://cql.hl7.org/09-b-cqlreference.html#replacematches -->
+			<expression>ReplaceMatches('ab', '(a)(b)', '$2$1')</expression>
+			<output>'ba'</output>
 		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#replacematches -->
 		<test name="ReplaceMatchesFound" version="1.0">
