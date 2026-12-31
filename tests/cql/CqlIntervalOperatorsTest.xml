@@ -480,6 +480,11 @@
 			<expression>expand { Interval[10.0, 12.5] } per 1.0</expression>
 			<output>{ Interval[10.0, 10.9], Interval[11.0, 11.9] }</output>
 		</test>
+		<test name="ExpandDecimalPer1D0IntervalOverload" version="1.5">
+			<capability code="interval-operators"/>
+			<expression>expand Interval[10.0, 12.5] per 1.0</expression>
+			<output>{ 10.0, 11.0 }</output>
+		</test>
 		<test name="ExpandIntegerPer1D0" version="1.3">
 			<capability code="interval-operators"/>
 			<!-- The per has no fractional component, so it is compatible with an Integer interval -->
