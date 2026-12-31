@@ -272,6 +272,12 @@
 			<expression>9223372036854775807L</expression>
 			<output>9223372036854775807L</output>
 		</test>
+		<test name="LongMin" version="1.5">
+			<capability code="system.long" />
+			<!-- The range of a literal directly after a minus sign is checked against the negative value: https://jira.hl7.org/browse/FHIR-60583 -->
+			<expression>-9223372036854775808L</expression>
+			<output>-9223372036854775808L</output>
+		</test>
 		<test name="LongUpperBoundExcept" version="1.5">
 			<capability code="system.long" />
 			<!-- 2^63 falls above the accepted upper bound of 2^63-1 for Long: https://cql.hl7.org/09-b-cqlreference.html#long -->
