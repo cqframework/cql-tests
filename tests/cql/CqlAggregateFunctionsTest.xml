@@ -167,6 +167,11 @@
 			<expression>Product({5L, 4L, 5L})</expression>
 			<output>100L</output>
 		</test>
+		<test name="ProductNullElements" version="1.5">
+			<capability code="aggregate-functions"/>
+			<expression>Product({ 2, null, 3, 4 })</expression>
+			<output>24</output>
+		</test>
 		<test name="ProductInteger" version="1.5">
 			<expression>Product({ 2, 3, 4 })</expression>
 			<output>24</output>
@@ -306,6 +311,11 @@
 			<expression>Median({6.0, 5.0, 4.0, 3.0, 2.0, 1.0})</expression>
 			<output>3.5</output>
 		</test>
+		<test name="MedianNullElements" version="1.5">
+			<capability code="aggregate-functions"/>
+			<expression>Median({ 1.0, null, 3.0, 2.0 })</expression>
+			<output>2.0</output>
+		</test>
 		<test name="MedianOddCount" version="1.5">
 			<!-- odd count -> middle element -->
 			<expression>Median({ 1.0, 2.0, 3.0 })</expression>
@@ -332,6 +342,11 @@
 			<capability code="aggregate-functions"/>
 			<expression>Min({5, 12, 1, 15, 0, 4, 90, 44})</expression>
 			<output>0</output>
+		</test>
+		<test name="MinNullElements" version="1.5">
+			<capability code="aggregate-functions"/>
+			<expression>Min({ 5, null, 1 })</expression>
+			<output>1</output>
 		</test>
 		<test name="MinTestLong" version="1.5">
 			<capability code="aggregate-functions"/>
@@ -382,6 +397,11 @@
 			<expression>Mode({ 2, 1, 8, 2, 9, 1, 9, 9 })</expression>
 			<output>9</output>
 		</test>
+		<test name="ModeNullElements" version="1.5">
+			<capability code="aggregate-functions"/>
+			<expression>Mode({ null, 2, null, 1, 2, null })</expression>
+			<output>2</output>
+		</test>
 		<test name="ModeTestDateTime" version="1.5">
 			<capability code="aggregate-functions"/>
 			<capability code="date-and-time-operators"/>
@@ -423,6 +443,11 @@
 			<output>1.41421356</output>
 			<!-- 23730951454746218587388284504413604736328125 -->
 		</test>
+		<test name="PopulationStdDevNullElements" version="1.5">
+			<capability code="aggregate-functions"/>
+			<expression>PopulationStdDev({ 1.0, 2.0, null, 3.0, 4.0, 5.0 })</expression>
+			<output>1.41421356</output>
+		</test>
 		<test name="PopulationStdDevIsNull" version="1.5">
 			<capability code="aggregate-functions"/>
 			<expression>PopulationStdDev({ null as Quantity, null as Quantity, null as Quantity })</expression>
@@ -439,6 +464,11 @@
 		<test name="PopVarianceTest1" version="1.5">
 			<capability code="aggregate-functions"/>
 			<expression>PopulationVariance({ 1.0, 2.0, 3.0, 4.0, 5.0 })</expression>
+			<output>2.0</output>
+		</test>
+		<test name="PopulationVarianceNullElements" version="1.5">
+			<capability code="aggregate-functions"/>
+			<expression>PopulationVariance({ 1.0, 2.0, null, 3.0, 4.0, 5.0 })</expression>
 			<output>2.0</output>
 		</test>
 		<test name="PopVarianceIsNull" version="1.5">
@@ -459,6 +489,11 @@
 			<expression>StdDev({ 1.0, 2.0, 3.0, 4.0, 5.0 })</expression>
 			<output>1.58113883</output>
 			<!-- 00841897613935316257993690669536590576171875 -->
+		</test>
+		<test name="StdDevNullElements" version="1.5">
+			<capability code="aggregate-functions"/>
+			<expression>StdDev({ 1.0, 2.0, null, 3.0, 4.0, 5.0 })</expression>
+			<output>1.58113883</output>
 		</test>
 		<test name="StdDevIsNull" version="1.5">
 			<capability code="aggregate-functions"/>
@@ -544,6 +579,11 @@
 			<expression>Variance({ 1.0, 2.0, 3.0, 4.0, 5.0 })</expression>
 			<output>2.5</output>
 		</test>
+		<test name="VarianceNullElements" version="1.5">
+			<capability code="aggregate-functions"/>
+			<expression>Variance({ 1.0, 2.0, null, 3.0, 4.0, 5.0 })</expression>
+			<output>2.5</output>
+		</test>
 		<test name="VarianceAllNull" version="1.5">
 			<expression>Variance({ null as Quantity, null as Quantity, null as Quantity })</expression>
 			<output>null</output>
@@ -559,6 +599,11 @@
 		<test name="GeometricMean4" version="1.5">
 			<!-- Nth root of the product -->
 			<expression>GeometricMean({ 2.0, 8.0 })</expression>
+			<output>4.0</output>
+		</test>
+		<test name="GeometricMeanNullElements" version="1.5">
+			<capability code="aggregate-functions"/>
+			<expression>GeometricMean({ 2.0, null, 8.0 })</expression>
 			<output>4.0</output>
 		</test>
 		<test name="GeometricMeanAllNull" version="1.5">
