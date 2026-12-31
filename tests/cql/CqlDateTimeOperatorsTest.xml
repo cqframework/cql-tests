@@ -142,6 +142,26 @@
 			<expression>Date(2014,6) + 1 year</expression>
 			<output>@2015-06</output>
 		</test>
+		<test name="DateAdd24HoursInvalid" version="1.3">
+		  	<capability code="date-and-time-operators.add"/>
+			<!-- For Date values, the quantity unit must be one of: years, months, weeks, or days, or an error is thrown: https://cql.hl7.org/09-b-cqlreference.html#add-1 -->
+			<expression invalid="true">@2014-01-01 + 24 hours</expression>
+		</test>
+		<test name="DateAdd1MinuteInvalid" version="1.3">
+		  	<capability code="date-and-time-operators.add"/>
+			<!-- For Date values, the quantity unit must be one of: years, months, weeks, or days, or an error is thrown: https://cql.hl7.org/09-b-cqlreference.html#add-1 -->
+			<expression invalid="true">@2014-01-01 + 1 minute</expression>
+		</test>
+		<test name="DateAdd1SecondInvalid" version="1.3">
+		  	<capability code="date-and-time-operators.add"/>
+			<!-- For Date values, the quantity unit must be one of: years, months, weeks, or days, or an error is thrown: https://cql.hl7.org/09-b-cqlreference.html#add-1 -->
+			<expression invalid="true">@2014-01-01 + 1 second</expression>
+		</test>
+		<test name="DateAdd1MillisecondInvalid" version="1.3">
+		  	<capability code="date-and-time-operators.add"/>
+			<!-- For Date values, the quantity unit must be one of: years, months, weeks, or days, or an error is thrown: https://cql.hl7.org/09-b-cqlreference.html#add-1 -->
+			<expression invalid="true">@2014-01-01 + 1 millisecond</expression>
+		</test>
 		<test name="DateTimeAddHoursOverflow" version="1.4">
 		  	<capability code="date-and-time-operators.add"/>
 			<expression>DateTime(2016, 6, 10, 5) + 19 hours</expression>
@@ -226,6 +246,11 @@
 		  	<capability code="date-and-time-operators.add"/>
  			<expression>@T15:59:59.999 + 300 minutes</expression>
 			<output>@T20:59:59.999</output>
+		</test>
+		<test name="TimeAdd1DayInvalid" version="1.0">
+		  	<capability code="date-and-time-operators.add"/>
+			<!-- For Time values, the quantity unit must be one of: hours, minutes, seconds, or milliseconds, or an error is thrown: https://cql.hl7.org/09-b-cqlreference.html#add-1 -->
+			<expression invalid="true">@T10:00 + 1 day</expression>
 		</test>
 		<test name="DateAddMonthsToLastDayOfMonth" version="1.4">
 			<capability code="date-and-time-operators.add"/>
@@ -1964,6 +1989,11 @@
 			<expression>Date(2014,6) - 1 year</expression>
 			<output>@2013-06</output>
 		</test>
+		<test name="DateSubtract1HourInvalid" version="1.3">
+		  	<capability code="date-and-time-operators.subtract"/>
+			<!-- For Date values, the quantity unit must be one of: years, months, weeks, or days, or an error is thrown: https://cql.hl7.org/09-b-cqlreference.html#subtract-1 -->
+			<expression invalid="true">@2014-01-01 - 1 hour</expression>
+		</test>
 		<test name="TimeSubtract5Hours" version="1.4">
 		  	<capability code="date-and-time-operators.subtract"/>
 			<expression>@T15:59:59.999 - 5 hours</expression>
@@ -1993,6 +2023,11 @@
 		  	<capability code="date-and-time-operators.subtract"/>
 			<expression>@T15:59:59.999 - 300 minutes</expression>
 			<output>@T10:59:59.999</output>
+		</test>
+		<test name="TimeSubtract1MonthInvalid" version="1.0">
+		  	<capability code="date-and-time-operators.subtract"/>
+			<!-- For Time values, the quantity unit must be one of: hours, minutes, seconds, or milliseconds, or an error is thrown: https://cql.hl7.org/09-b-cqlreference.html#subtract-1 -->
+			<expression invalid="true">@T10:00 - 1 month</expression>
 		</test>
 	</group>
 	<group name="Time" version="1.4">
