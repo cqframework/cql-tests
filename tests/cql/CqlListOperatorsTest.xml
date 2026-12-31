@@ -6,12 +6,26 @@
 		<capability code="list-operators" />
 		<test name="simpleSortAsc" version="1.0">
 			<capability code="list-operators" />
+			<!-- A query removes duplicates by default, even without a return clause: https://cql.hl7.org/02-authorsguide.html#shaping -->
 			<expression>({4, 5, 1, 6, 2, 1}) sL sort asc</expression>
-			<output>{1, 1, 2, 4, 5, 6}</output>
+			<output>{1, 2, 4, 5, 6}</output>
 		</test>
 		<test name="simpleSortDesc" version="1.0">
 			<capability code="list-operators" />
+			<!-- A query removes duplicates by default, even without a return clause: https://cql.hl7.org/02-authorsguide.html#shaping -->
 			<expression>({4, 5, 1, 6, 2, 1}) sL sort desc</expression>
+			<output>{6, 5, 4, 2, 1}</output>
+		</test>
+		<test name="simpleSortReturnAllAsc" version="1.0">
+			<capability code="list-operators" />
+			<!-- return all keeps the duplicates -->
+			<expression>({4, 5, 1, 6, 2, 1}) sL return all sL sort asc</expression>
+			<output>{1, 1, 2, 4, 5, 6}</output>
+		</test>
+		<test name="simpleSortReturnAllDesc" version="1.0">
+			<capability code="list-operators" />
+			<!-- return all keeps the duplicates -->
+			<expression>({4, 5, 1, 6, 2, 1}) sL return all sL sort desc</expression>
 			<output>{6, 5, 4, 2, 1, 1}</output>
 		</test>
 		<test name="simpleSortStringAsc" version="1.0">
