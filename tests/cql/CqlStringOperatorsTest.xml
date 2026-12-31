@@ -584,13 +584,13 @@
 		</test>
 		<test name="SplitABCEmptySeparator" version="1.0">
 			<capability code="string-operators" />
-			<!-- empty separator => string split into individual characters; per CQL spec "Split" (https://cql.hl7.org/09-b-cqlreference.html#split) -->
+			<!-- empty separator => string split into individual characters; clarification proposed in https://jira.hl7.org/browse/FHIR-57841 -->
 			<expression>Split('ABC', '')</expression>
 			<output>{ 'A', 'B', 'C' }</output>
 		</test>
 		<test name="SplitEmptyStringEmptySeparator" version="1.0">
 			<capability code="string-operators" />
-			<!-- empty string with empty separator => single-element list containing the empty string; per CQL spec "Split" (https://cql.hl7.org/09-b-cqlreference.html#split) -->
+			<!-- empty string with empty separator => single-element list containing the empty string; clarification proposed in https://jira.hl7.org/browse/FHIR-57841 -->
 			<expression>Split('', '')</expression>
 			<output>{ '' }</output>
 		</test>
