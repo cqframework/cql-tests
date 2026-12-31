@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<tests xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://hl7.org/fhirpath/tests" xsi:schemaLocation="http://hl7.org/fhirpath/tests ../testSchema.xsd"
+	name="CqlClinicalOperatorsTest" reference="https://cql.hl7.org/09-b-cqlreference.html#clinical-operators-3" version="1.0">
+	<capability code="clinical-operators"/>
+	<group name="CalculateAgeAt" version="1.0" reference="https://cql.hl7.org/09-b-cqlreference.html#calculateageat">
+		<capability code="clinical-operators"/>
+		<test name="CalculateAgeInYearsAtSpecExample" version="1.3">
+			<capability code="clinical-operators"/>
+			<expression>CalculateAgeInYearsAt(@2000-01-01, @2015-01-01)</expression>
+			<output>15</output>
+		</test>
+		<test name="CalculateAgeInYearsAt" version="1.3">
+			<capability code="clinical-operators"/>
+			<expression>CalculateAgeInYearsAt(@1976-01-01, @2020-01-02)</expression>
+			<output>44</output>
+		</test>
+		<test name="CalculateAgeInYearsAtDayBeforeBirthday" version="1.3">
+			<capability code="clinical-operators"/>
+			<!-- The birthday has not been reached in the asOf year -->
+			<expression>CalculateAgeInYearsAt(@1976-01-02, @2020-01-01)</expression>
+			<output>43</output>
+		</test>
+		<test name="CalculateAgeInYearsAtLeapDayBirthday" version="1.3">
+			<capability code="clinical-operators"/>
+			<!-- There is no February 29 in 2001, so the number of years changes on February 28 -->
+			<expression>CalculateAgeInYearsAt(@2000-02-29, @2001-02-28)</expression>
+			<output>1</output>
+		</test>
+		<test name="CalculateAgeInYearsAtDateTime" version="1.0">
+			<capability code="clinical-operators"/>
+			<expression>CalculateAgeInYearsAt(@1976-01-01T00:00:00.000, @2020-01-02T00:00:00.000)</expression>
+			<output>44</output>
+		</test>
+		<test name="CalculateAgeInYearsAtNullAsOf" version="1.3">
+			<capability code="clinical-operators"/>
+			<expression>CalculateAgeInYearsAt(@2000-01-01, null)</expression>
+			<output>null</output>
+		</test>
+		<test name="CalculateAgeInYearsAtNullBirthDate" version="1.3">
+			<capability code="clinical-operators"/>
+			<expression>CalculateAgeInYearsAt(null, @2015-01-01)</expression>
+			<output>null</output>
+		</test>
+		<test name="CalculateAgeInYearsAtUncertainDate" version="1.3">
+			<capability code="clinical-operators"/>
+			<capability code="uncertainty-intervals"/>
+			<!-- The birthday could be before or after June 15 -->
+			<expression>CalculateAgeInYearsAt(@2000, @2015-06-15)</expression>
+			<output>Interval[ 14, 15 ]</output>
+		</test>
+		<test name="CalculateAgeInYearsAtUncertainDateTime" version="1.0">
+			<capability code="clinical-operators"/>
+			<capability code="uncertainty-intervals"/>
+			<!-- The birthday could be before or after June 15 -->
+			<expression>CalculateAgeInYearsAt(DateTime(2000), DateTime(2015, 6, 15))</expression>
+			<output>Interval[ 14, 15 ]</output>
+		</test>
+		<test name="CalculateAgeInMonthsAt" version="1.3">
+			<capability code="clinical-operators"/>
+			<expression>CalculateAgeInMonthsAt(@1976-01-01, @2020-01-02)</expression>
+			<output>528</output>
+		</test>
+		<test name="CalculateAgeInWeeksAt" version="1.3">
+			<capability code="clinical-operators"/>
+			<expression>CalculateAgeInWeeksAt(@1976-01-01, @2020-01-02)</expression>
+			<output>2296</output>
+		</test>
+		<test name="CalculateAgeInDaysAt" version="1.3">
+			<capability code="clinical-operators"/>
+			<expression>CalculateAgeInDaysAt(@1976-01-01, @2020-01-02)</expression>
+			<output>16072</output>
+		</test>
+		<test name="CalculateAgeInHoursAt" version="1.0">
+			<capability code="clinical-operators"/>
+			<expression>CalculateAgeInHoursAt(@1976-01-01T00:00:00.000, @2020-01-02T00:00:00.000)</expression>
+			<output>385728</output>
+		</test>
+		<test name="CalculateAgeInMinutesAt" version="1.0">
+			<capability code="clinical-operators"/>
+			<expression>CalculateAgeInMinutesAt(@1976-01-01T00:00:00.000, @2020-01-02T00:00:00.000)</expression>
+			<output>23143680</output>
+		</test>
+		<test name="CalculateAgeInSecondsAt" version="1.0">
+			<capability code="clinical-operators"/>
+			<expression>CalculateAgeInSecondsAt(@1976-01-01T00:00:00.000, @2020-01-02T00:00:00.000)</expression>
+			<output>1388620800</output>
+		</test>
+	</group>
+</tests>
