@@ -711,8 +711,9 @@
 		</test>
 		<test name="SubstringEmptyAnd0" version="1.0">
 			<capability code="string-operators" />
+			<!-- a startIndex equal to the length of the string is out of range; clarification proposed in https://jira.hl7.org/browse/FHIR-60594 -->
 			<expression>Substring('', 0)</expression>
-			<output>''</output>
+			<output>null</output>
 		</test>
 		<test name="SubstringAB0To1" version="1.0">
 			<capability code="string-operators" />
@@ -728,6 +729,24 @@
 			<capability code="string-operators" />
 			<expression>Substring('ab', 0, 3)</expression>
 			<output>'ab'</output>
+		</test>
+		<test name="SubstringNullLength" version="1.0">
+			<capability code="string-operators" />
+			<!-- a null length is the same as no length; clarification proposed in https://jira.hl7.org/browse/FHIR-60594 -->
+			<expression>Substring('abc', 1, null)</expression>
+			<output>'bc'</output>
+		</test>
+		<test name="SubstringZeroLength" version="1.0">
+			<capability code="string-operators" />
+			<!-- a zero length results in an empty string; clarification proposed in https://jira.hl7.org/browse/FHIR-60594 -->
+			<expression>Substring('abc', 1, 0) = ''</expression>
+			<output>true</output>
+		</test>
+		<test name="SubstringNegativeLength" version="1.0">
+			<capability code="string-operators" />
+			<!-- a negative length results in an empty string; clarification proposed in https://jira.hl7.org/browse/FHIR-60594 -->
+			<expression>Substring('abc', 1, -1) = ''</expression>
+			<output>true</output>
 		</test>
 		<!-- Examples from the CQL Reference: https://cql.hl7.org/09-b-cqlreference.html#substring -->
 		<test name="SubstringWithoutLength" version="1.0">
