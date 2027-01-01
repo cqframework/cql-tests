@@ -682,6 +682,21 @@
 			<expression>millisecond from @T23:20:15.555</expression>
 			<output>555</output>
 		</test>
+		<test name="TimeComponentFromYearInvalid" version="1.4">
+			<capability code="date-and-time-operators.from"/>
+			<!-- for Time values, precision must be one of: hour, minute, second, or millisecond -->
+			<expression invalid="true">year from @T10:00</expression>
+		</test>
+		<test name="TimeComponentFromMonthInvalid" version="1.4">
+			<capability code="date-and-time-operators.from"/>
+			<!-- for Time values, precision must be one of: hour, minute, second, or millisecond -->
+			<expression invalid="true">month from @T10:00</expression>
+		</test>
+		<test name="TimeComponentFromDayInvalid" version="1.4">
+			<capability code="date-and-time-operators.from"/>
+			<!-- for Time values, precision must be one of: hour, minute, second, or millisecond -->
+			<expression invalid="true">day from @T10:00</expression>
+		</test>
 		<test name="DateTimeComponentFromMonthIsNull" version="1.4">
 			<capability code="date-and-time-operators.from"/>
 			<!-- argument not specified to month precision; result is null -->
@@ -783,6 +798,26 @@
 		  	<capability code="date-and-time-operators.difference"/>
 			<expression>difference in milliseconds between @T20:20:15.555 and @T20:20:15.550</expression>
 			<output>-5</output>
+		</test>
+		<test name="TimeDifferenceYearInvalid" version="1.4">
+			<capability code="date-and-time-operators.difference"/>
+			<!-- for Time values, precision must be one of: hours, minutes, seconds, or milliseconds -->
+			<expression invalid="true">difference in years between @T10:00 and @T11:00</expression>
+		</test>
+		<test name="TimeDifferenceMonthInvalid" version="1.4">
+			<capability code="date-and-time-operators.difference"/>
+			<!-- for Time values, precision must be one of: hours, minutes, seconds, or milliseconds -->
+			<expression invalid="true">difference in months between @T10:00 and @T11:00</expression>
+		</test>
+		<test name="TimeDifferenceWeekInvalid" version="1.4">
+			<capability code="date-and-time-operators.difference"/>
+			<!-- for Time values, precision must be one of: hours, minutes, seconds, or milliseconds -->
+			<expression invalid="true">difference in weeks between @T10:00 and @T11:00</expression>
+		</test>
+		<test name="TimeDifferenceDayInvalid" version="1.4">
+			<capability code="date-and-time-operators.difference"/>
+			<!-- for Time values, precision must be one of: hours, minutes, seconds, or milliseconds -->
+			<expression invalid="true">difference in days between @T10:00 and @T11:00</expression>
 		</test>
 		<test name="DateTimeDifferenceYearBoundary" version="1.4">
 			<capability code="date-and-time-operators.difference"/>

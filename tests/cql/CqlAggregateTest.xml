@@ -123,5 +123,29 @@
 			<expression>({ 1.0, 2.0, 3.0 }) Num aggregate Result starting 0.0: Result + Num</expression>
 			<output>6.0</output>
 		</test>
+		<test name="AggregateListSortAsc" version="1.5">
+			<capability code="single-source-query"/>
+			<capability code="aggregate-clause-query"/>
+			<capability code="sort-clause-query"/>
+			<!-- the sort clause applies to the result of the aggregate clause -->
+			<expression>
+				({ 3, 1, 2 }) Num
+				  aggregate Result starting (null as List&lt;Integer&gt;): Result union { Num }
+				  sort asc
+			</expression>
+			<output>{ 1, 2, 3 }</output>
+		</test>
+		<test name="AggregateListSortDesc" version="1.5">
+			<capability code="single-source-query"/>
+			<capability code="aggregate-clause-query"/>
+			<capability code="sort-clause-query"/>
+			<!-- sorting the source instead of the result would give { -3, -2, -1 } -->
+			<expression>
+				({ 3, 1, 2 }) Num
+				  aggregate Result starting (null as List&lt;Integer&gt;): Result union { -Num }
+				  sort desc
+			</expression>
+			<output>{ -1, -2, -3 }</output>
+		</test>
 	</group>
 </tests>
