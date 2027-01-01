@@ -384,6 +384,18 @@
 			<expression>null except { 1, 3, 5 }</expression>
 			<output>null</output>
 		</test>
+		<test name="ExceptEmptyListOfOtherType" version="1.2">
+			<!-- The element types differ, so both lists are treated as lists of a choice type. An empty list can be cast to any list type. -->
+			<capability code="list-operators" />
+			<expression>{ 1, 2 } except List&lt;String&gt;{}</expression>
+			<output>{ 1, 2 }</output>
+		</test>
+		<test name="EmptyListExceptOtherType" version="1.2">
+			<!-- The element types differ, so both lists are treated as lists of a choice type. An empty list can be cast to any list type. -->
+			<capability code="list-operators" />
+			<expression>List&lt;Integer&gt;{} except { 'a' }</expression>
+			<output>{}</output>
+		</test>
 	</group>
 	<group name="Exists" version="1.0">
 		<capability code="list-operators" />
@@ -966,6 +978,18 @@
 			<capability code="list-operators" />
 			<expression>{ 1, 3, 5 } intersect null</expression>
 			<output>null</output>
+		</test>
+		<test name="IntersectEmptyListOfOtherType" version="1.2">
+			<!-- The element types differ, so both lists are treated as lists of a choice type. An empty list can be cast to any list type. -->
+			<capability code="list-operators" />
+			<expression>{ 1, 2 } intersect List&lt;String&gt;{}</expression>
+			<output>{}</output>
+		</test>
+		<test name="EmptyListIntersectOtherType" version="1.2">
+			<!-- The element types differ, so both lists are treated as lists of a choice type. An empty list can be cast to any list type. -->
+			<capability code="list-operators" />
+			<expression>List&lt;Integer&gt;{} intersect { 'a' }</expression>
+			<output>{}</output>
 		</test>
 	</group>
 	<group name="Last" version="1.0">
