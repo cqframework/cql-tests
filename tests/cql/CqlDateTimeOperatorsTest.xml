@@ -1228,11 +1228,12 @@
 			<expression>Now() = Now()</expression>
 			<output>true</output>
 		</test>
-		<!-- <test name="Issue34A">
+		<test name="NowIsEvaluationDateTime" version="1.4" evaluationDateTime="2014-01-01T23:30:15.123-07:00">
 		  	<capability code="date-and-time-operators.now"/>
+			<!-- Now returns the date and time of the start timestamp associated with the evaluation request: https://cql.hl7.org/09-b-cqlreference.html#now -->
 			<expression>Now()</expression>
-			<output>Now()</output>
-		</test> TODO: Replace this with Java-native test as with original. -->
+			<output>@2014-01-01T23:30:15.123-07:00</output>
+		</test>
 	</group>
 	<group name="SameAs" version="1.4">
 		<capability code="date-and-time-operators.same-as"/>
@@ -2016,6 +2017,11 @@
 			<expression>TimeOfDay() = TimeOfDay()</expression>
 			<output>true</output>
 		</test>
+		<test name="TimeOfDayIsEvaluationTime" version="1.4" evaluationDateTime="2014-01-01T23:30:15.123-07:00">
+		  	<capability code="date-and-time-operators.timeofday"/>
+			<expression>TimeOfDay()</expression>
+			<output>@T23:30:15.123</output>
+		</test>
 	</group>
 	<group name="Today" version="1.4">
 		<capability code="date-and-time-operators.today"/>
@@ -2044,6 +2050,12 @@
 		  	<capability code="date-and-time-operators.add"/>
 			<expression>Today() + 1 days &gt; Today()</expression>
 			<output>true</output>
+		</test>
+		<test name="TodayIsEvaluationDate" version="1.4" evaluationDateTime="2014-01-01T23:30:15.123-07:00">
+		  	<capability code="date-and-time-operators.today"/>
+			<!-- The date in the evaluation request's offset. In UTC, this timestamp is on 2014-01-02. -->
+			<expression>Today()</expression>
+			<output>@2014-01-01</output>
 		</test>
 		<test name="Issue34B" version="1.4">
 		  	<capability code="date-and-time-operators.today"/>
