@@ -84,6 +84,7 @@
 
                 define output: A(1)
             </library>
+            <message code="003-00206" severity="error"/>
         </test>
     </group>
 </tests>

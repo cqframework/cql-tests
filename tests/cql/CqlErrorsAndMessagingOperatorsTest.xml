@@ -8,11 +8,13 @@
       		<capability code="diagnostic-operators"/>
 			<expression>Message(1, true, '100', 'Message', 'Test Message')</expression>
 			<output>1</output>
+			<message code="100-00802" severity="info"/>
 		</test>
 		<test name="TestMessageWarn" version="1.0">
       		<capability code="diagnostic-operators"/>
 			<expression>Message(2, true, '200', 'Warning', 'You have been warned!')</expression>
 			<output>2</output>
+			<message code="100-00802" severity="warning"/>
 		</test>
 		<test name="TestMessageTrace" version="1.0">
       		<capability code="diagnostic-operators"/>
@@ -21,7 +23,8 @@
 		</test>
 		<test name="TestMessageError" version="1.0">
       		<capability code="diagnostic-operators"/>
-			<expression invalid="true">Message(3 + 1, true, '400', 'Error', 'This is an error!')</expression>
+			<expression invalid="execution">Message(3 + 1, true, '400', 'Error', 'This is an error!')</expression>
+			<message code="100-00802" severity="error"/>
 			<!-- EXPECT: 400: This is an error! -->
 		</test>
 		<test name="TestMessageConditionFalse" version="1.0">
@@ -41,6 +44,7 @@
 			<!-- source is returned unchanged, including null -->
 			<expression>Message(null as Integer, true, '100', 'Message', 'null source')</expression>
 			<output>null</output>
+			<message code="100-00802" severity="info"/>
 		</test>
 		<test name="TestMessageNullCondition" version="1.0">
 			<capability code="diagnostic-operators"/>

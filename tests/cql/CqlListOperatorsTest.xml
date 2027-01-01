@@ -1609,7 +1609,8 @@
 		</test>
 		<test name="SingletonFrom12" version="1.0">
 			<capability code="list-operators" />
-			<expression invalid="true">singleton from { 1, 2 }</expression>
+			<expression invalid="execution">singleton from { 1, 2 }</expression>
+			<message code="100-00602" severity="error"/>
 			<!-- invalid: more than one element => run-time error; per CQL spec "Singleton From" (https://cql.hl7.org/09-b-cqlreference.html#singleton-from): "If the list contains more than one element, a run-time error is thrown" -->
 		</test>
 		<test name="SingletonFromDateTime" version="1.0">

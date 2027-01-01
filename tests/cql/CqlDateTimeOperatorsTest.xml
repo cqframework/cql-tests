@@ -1155,7 +1155,8 @@
 		<test name="TimeDurationBetweenHourDiffPrecision" version="1.4">
 		  	<capability code="date-and-time-operators.duration"/>
 		  	<capability code="uncertainty-intervals"/>
-			<expression invalid="true">hours between @T06Z and @T07:00:00Z</expression>
+			<expression invalid="semantic">hours between @T06Z and @T07:00:00Z</expression>
+			<message code="002-00000" severity="error"/>
 			<!-- EXPECTED: Syntax error at Z -->
 		</test>
 		<test name="TimeDurationBetweenHourDiffPrecision2" version="1.4">
