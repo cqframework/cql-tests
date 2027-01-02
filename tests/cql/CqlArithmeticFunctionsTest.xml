@@ -1012,6 +1012,25 @@
 			<expression>-(-3.3)</expression>
 			<output>3.3</output>
 		</test>
+		<test name="NegateString" version="1.0">
+			<!-- Negate is defined for Integer, Long, Decimal and Quantity: https://cql.hl7.org/09-b-cqlreference.html#negate -->
+			<expression invalid="semantic">-'me'</expression>
+		</test>
+	</group>
+	<group name="Unary Plus" version="1.0">
+		<capability code="arithmetic-operators"/>
+		<test name="UnaryPlusString" version="1.0">
+			<!-- Unary + accepts the same types as Negate (Integer, Long, Decimal and Quantity) -->
+			<expression invalid="semantic">+'me'</expression>
+		</test>
+		<test name="UnaryPlusBoolean" version="1.0">
+			<!-- Unary + accepts the same types as Negate (Integer, Long, Decimal and Quantity) -->
+			<expression invalid="semantic">+true</expression>
+		</test>
+		<test name="UnaryPlusDate" version="1.3">
+			<!-- Unary + accepts the same types as Negate (Integer, Long, Decimal and Quantity) -->
+			<expression invalid="semantic">+@2014-01-01</expression>
+		</test>
 	</group>
 	<group name="Precision" version="1.4">
 		<capability code="precision-operators-for-decimal-and-date-time-types"/>
