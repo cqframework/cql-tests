@@ -1515,5 +1515,52 @@
 			<expression>1 second = 1000 milliseconds</expression>
 			<output>true</output>
 		</test>
+		<test name="QuantityAnnotationGreaterDecimal" version="1.3">
+			<capability code="ucum-unit-conversion-support"/>
+			<!-- In UCUM, an annotation in curly braces has no effect on the unit, so {INR} is the same as 1 -->
+			<expression>3 '{INR}' > 2.0</expression>
+			<output>true</output>
+		</test>
+		<test name="QuantityAnnotationLessInteger" version="1.3">
+			<capability code="ucum-unit-conversion-support"/>
+			<expression>1 '{INR}' &lt; 2</expression>
+			<output>true</output>
+		</test>
+		<test name="QuantityAnnotationEqualDecimal" version="1.3">
+			<capability code="ucum-unit-conversion-support"/>
+			<expression>2.0 '{INR}' = 2.0</expression>
+			<output>true</output>
+		</test>
+		<test name="QuantityAnnotationEquivalentDecimal" version="1.3">
+			<capability code="ucum-unit-conversion-support"/>
+			<expression>2.0 '{INR}' ~ 2.0</expression>
+			<output>true</output>
+		</test>
+		<test name="QuantityPercentEqualDecimal" version="1.3">
+			<capability code="ucum-unit-conversion-support"/>
+			<expression>50 '%' = 0.5</expression>
+			<output>true</output>
+		</test>
+		<test name="QuantityAnnotationGreaterDefaultUnit" version="1.0">
+			<capability code="ucum-unit-conversion-support"/>
+			<expression>3 '{INR}' > 2.0 '1'</expression>
+			<output>true</output>
+		</test>
+		<test name="QuantityDifferentAnnotationsEqual" version="1.0">
+			<capability code="ucum-unit-conversion-support"/>
+			<expression>2.0 '{INR}' = 2.0 '{score}'</expression>
+			<output>true</output>
+		</test>
+		<test name="QuantityUnitWithAnnotationEqual" version="1.0">
+			<capability code="ucum-unit-conversion-support"/>
+			<expression>5 'mg{creat}' = 5 'mg'</expression>
+			<output>true</output>
+		</test>
+		<test name="QuantityAnnotationGreaterMilligram" version="1.0">
+			<capability code="ucum-unit-conversion-support"/>
+			<!-- A dimensionless unit is not comparable with a unit of mass -->
+			<expression>3 '{INR}' > 2.0 'mg'</expression>
+			<output>null</output>
+		</test>
 	</group>
 </tests>
