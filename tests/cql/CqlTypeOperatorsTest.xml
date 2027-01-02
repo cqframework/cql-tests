@@ -19,6 +19,32 @@
 			<expression>DateTime(2014, 01, 01) as DateTime</expression>
 			<output>@2014-01-01T</output>
 		</test>
+		<test name="AsListWithNull" version="1.0">
+			<capability code="type-operators" />
+			<expression>{ 1, null } as List&lt;Integer&gt;</expression>
+			<output>{ 1, null }</output>
+		</test>
+		<test name="AsEmptyList" version="1.0">
+			<capability code="type-operators" />
+			<expression>{} as List&lt;Integer&gt;</expression>
+			<output>{}</output>
+			<notes>An empty list can be cast to any list type, in the same way that null can be cast to any type.</notes>
+		</test>
+		<test name="CastAsEmptyList" version="1.0">
+			<capability code="type-operators" />
+			<expression>cast {} as List&lt;Integer&gt;</expression>
+			<output>{}</output>
+		</test>
+		<test name="AsListOfNullIsNotNull" version="1.0">
+			<capability code="type-operators" />
+			<expression>({ null } as List&lt;Integer&gt;) is null</expression>
+			<output>false</output>
+		</test>
+		<test name="AsListFalse" version="1.0">
+			<capability code="type-operators" />
+			<expression>List&lt;Any&gt;{ 1, 'a' } as List&lt;Integer&gt;</expression>
+			<output>null</output>
+		</test>
 	</group>
 	<group name="CanConvertQuantity" version="1.4" reference="https://cql.hl7.org/09-b-cqlreference.html#canconvertquantity">
 		<capability code="type-operators" />
@@ -196,6 +222,116 @@
 		<test name="NullAsIsFalse" version="1.0">
 			<capability code="type-operators" />
 			<expression>(null as Integer) is Integer</expression>
+			<output>false</output>
+		</test>
+		<!-- A value is of a choice type if it is of any of the component types -->
+		<test name="IsChoiceTrue" version="1.2">
+			<capability code="type-operators" />
+			<expression>5 is Choice&lt;Integer, String&gt;</expression>
+			<output>true</output>
+		</test>
+		<test name="IsChoiceFalse" version="1.2">
+			<capability code="type-operators" />
+			<expression>5 is Choice&lt;String, DateTime&gt;</expression>
+			<output>false</output>
+		</test>
+		<test name="ChoiceIsComponentTrue" version="1.2">
+			<capability code="type-operators" />
+			<expression>(5 as Choice&lt;Integer, String&gt;) is Integer</expression>
+			<output>true</output>
+		</test>
+		<test name="ChoiceIsComponentFalse" version="1.2">
+			<capability code="type-operators" />
+			<expression>(5 as Choice&lt;Integer, String&gt;) is String</expression>
+			<output>false</output>
+		</test>
+		<test name="NullIsChoiceFalse" version="1.2">
+			<capability code="type-operators" />
+			<expression>(null as Choice&lt;Integer, String&gt;) is Choice&lt;Integer, String&gt;</expression>
+			<output>false</output>
+		</test>
+		<!-- A list is tested by its run-time elements, not by its declared type -->
+		<test name="ListOfChoiceIsListFalse" version="1.2">
+			<capability code="type-operators" />
+			<expression>List&lt;Choice&lt;Integer, String&gt;&gt;{ 1, 2 } is List&lt;String&gt;</expression>
+			<output>false</output>
+		</test>
+		<test name="ListOfChoiceIsListTrue" version="1.2">
+			<capability code="type-operators" />
+			<expression>List&lt;Choice&lt;Integer, String&gt;&gt;{ 1, 2 } is List&lt;Integer&gt;</expression>
+			<output>true</output>
+		</test>
+		<test name="MixedListIsListFalse" version="1.2">
+			<capability code="type-operators" />
+			<expression>List&lt;Choice&lt;Integer, String&gt;&gt;{ 1, 'a' } is List&lt;Integer&gt;</expression>
+			<output>false</output>
+		</test>
+		<test name="MixedListIsListOfChoiceTrue" version="1.2">
+			<capability code="type-operators" />
+			<expression>List&lt;Choice&lt;Integer, String&gt;&gt;{ 1, 'a' } is List&lt;Choice&lt;Integer, String&gt;&gt;</expression>
+			<output>true</output>
+		</test>
+		<!-- Null elements are ignored. A list with no elements, or only null elements, is a List&lt;Any&gt;. -->
+		<test name="ListWithNullIsListTrue" version="1.0">
+			<capability code="type-operators" />
+			<expression>{ 1, null } is List&lt;Integer&gt;</expression>
+			<output>true</output>
+		</test>
+		<test name="ListWithNullIsListFalse" version="1.0">
+			<capability code="type-operators" />
+			<expression>{ 1, null } is List&lt;String&gt;</expression>
+			<output>false</output>
+		</test>
+		<test name="EmptyListIsListOfAnyTrue" version="1.0">
+			<capability code="type-operators" />
+			<expression>List&lt;Integer&gt;{} is List&lt;Any&gt;</expression>
+			<output>true</output>
+		</test>
+		<test name="EmptyListIsListFalse" version="1.0">
+			<capability code="type-operators" />
+			<expression>List&lt;Integer&gt;{} is List&lt;Integer&gt;</expression>
+			<output>false</output>
+			<notes>An empty list is a List&lt;Any&gt; at run time, in the same way that null is an Any.</notes>
+		</test>
+		<test name="ListOfNullIsListOfAnyTrue" version="1.0">
+			<capability code="type-operators" />
+			<expression>{ null } is List&lt;Any&gt;</expression>
+			<output>true</output>
+		</test>
+		<test name="ListOfNullIsListFalse" version="1.0">
+			<capability code="type-operators" />
+			<expression>{ null } is List&lt;Integer&gt;</expression>
+			<output>false</output>
+		</test>
+		<!-- A tuple type must have the same elements. Null elements are ignored. -->
+		<test name="TupleIsTupleTrue" version="1.0">
+			<capability code="type-operators" />
+			<expression>Tuple { a: 1, b: 'x' } is Tuple { a Integer, b String }</expression>
+			<output>true</output>
+		</test>
+		<test name="TupleIsTupleFalse" version="1.0">
+			<capability code="type-operators" />
+			<expression>Tuple { a: 1, b: 'x' } is Tuple { a String, b String }</expression>
+			<output>false</output>
+		</test>
+		<test name="TupleWithNullIsTupleTrue" version="1.0">
+			<capability code="type-operators" />
+			<expression>Tuple { a: 1, b: null as String } is Tuple { a Integer, b String }</expression>
+			<output>true</output>
+		</test>
+		<test name="TupleWithNullIsTupleFalse" version="1.0">
+			<capability code="type-operators" />
+			<expression>Tuple { a: 1, b: null as String } is Tuple { a String, b String }</expression>
+			<output>false</output>
+		</test>
+		<test name="TupleMissingElementIsTupleFalse" version="1.0">
+			<capability code="type-operators" />
+			<expression>Tuple { a: 1 } is Tuple { a Integer, b String }</expression>
+			<output>false</output>
+		</test>
+		<test name="TupleExtraElementIsTupleFalse" version="1.0">
+			<capability code="type-operators" />
+			<expression>Tuple { a: 1, b: 'x' } is Tuple { a Integer }</expression>
 			<output>false</output>
 		</test>
 	</group>
