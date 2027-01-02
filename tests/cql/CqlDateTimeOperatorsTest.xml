@@ -197,6 +197,30 @@
 			<expression>DateTime(2014) + 735 days</expression>
 			<output>@2016T</output>
 		</test>
+		<test name="DateTimeAdd1YearByDaysToLeapYear" version="1.4">
+		  	<capability code="date-and-time-operators.add"/>
+			<!-- 365 days converts to 1 year, even though 2016 is a leap year -->
+			<expression>DateTime(2016) + 365 days</expression>
+			<output>@2017T</output>
+		</test>
+		<test name="DateTimeAdd360DaysToYear" version="1.4">
+		  	<capability code="date-and-time-operators.add"/>
+			<!-- Days convert directly to years, not to 12 months and then to 1 year -->
+			<expression>DateTime(2016) + 360 days</expression>
+			<output>@2016T</output>
+		</test>
+		<test name="DateAdd4WeeksToMonth" version="1.4">
+		  	<capability code="date-and-time-operators.add"/>
+			<!-- 28 days is less than 1 month (30 days) -->
+			<expression>@2026-02 + 4 weeks</expression>
+			<output>@2026-02</output>
+		</test>
+		<test name="DateAdd5WeeksToMonth" version="1.4">
+		  	<capability code="date-and-time-operators.add"/>
+			<!-- 35 days is 1.17 months, truncated to 1 -->
+			<expression>@2026-02 + 5 weeks</expression>
+			<output>@2026-03</output>
+		</test>
 		<test name="TimeAdd5Hours" version="1.4">
 		  	<capability code="date-and-time-operators.add"/>
 			<expression>@T15:59:59.999 + 5 hours</expression>
@@ -1913,6 +1937,12 @@
 		  	<capability code="date-and-time-operators.subtract"/>
 			<expression>DateTime(2016,5) - 31535999 seconds = DateTime(2015, 5)</expression>
 			<output>true</output>
+		</test>
+		<test name="DateTimeSubtract30DaysFromMonth" version="1.4">
+		  	<capability code="date-and-time-operators.subtract"/>
+			<!-- 30 days converts to 1 month -->
+			<expression>DateTime(2016, 5) - 30 days</expression>
+			<output>@2016-04T</output>
 		</test>
 		<test name="DateTimeSubtract15HourPrecisionSecond" version="1.4">
 		  	<capability code="date-and-time-operators.subtract"/>
