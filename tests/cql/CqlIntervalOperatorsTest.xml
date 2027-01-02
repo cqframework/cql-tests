@@ -450,13 +450,46 @@
 		</test>
 		<test name="ExpandPer0D1" version="1.3">
 			<capability code="interval-operators"/>
-			<expression>expand { Interval[10, 10] } per 0.1</expression>
-			<output>{ Interval[10.0, 10.0], Interval[10.1, 10.1], Interval[10.2, 10.2], Interval[10.3, 10.3], Interval[10.4, 10.4], Interval[10.5, 10.5], Interval[10.6, 10.6], Interval[10.7, 10.7], Interval[10.8, 10.8], Interval[10.9, 10.9] }</output>
+			<!-- The per has a fractional component, so it is not compatible with an Integer interval -->
+			<expression invalid="true">expand { Interval[10, 10] } per 0.1</expression>
 		</test>
 		<test name="ExpandPer0D1IntervalOverload" version="1.3">
 			<capability code="interval-operators"/>
-			<expression>expand Interval[10, 10] per 0.1</expression>
-			<output>{ 10.0, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9 }</output>
+			<!-- The per has a fractional component, so it is not compatible with an Integer interval -->
+			<expression invalid="true">expand Interval[10, 10] per 0.1</expression>
+		</test>
+		<!-- The boundaries of the resulting intervals have the precision of the per -->
+		<test name="ExpandDecimalPer0D1" version="1.3">
+			<capability code="interval-operators"/>
+			<expression>expand { Interval[10.0, 10.3] } per 0.1</expression>
+			<output>{ Interval[10.0, 10.0], Interval[10.1, 10.1], Interval[10.2, 10.2], Interval[10.3, 10.3] }</output>
+		</test>
+		<test name="ExpandDecimalPer0D1IntervalOverload" version="1.5">
+			<capability code="interval-operators"/>
+			<expression>expand Interval[10.0, 10.3] per 0.1</expression>
+			<output>{ 10.0, 10.1, 10.2, 10.3 }</output>
+		</test>
+		<test name="ExpandDecimalPer0D5" version="1.3">
+			<capability code="interval-operators"/>
+			<expression>expand { Interval[10.0, 12.5] } per 0.5</expression>
+			<output>{ Interval[10.0, 10.4], Interval[10.5, 10.9], Interval[11.0, 11.4], Interval[11.5, 11.9], Interval[12.0, 12.4] }</output>
+		</test>
+		<test name="ExpandDecimalPer1D0" version="1.3">
+			<capability code="interval-operators"/>
+			<!-- The per has 1 digit of precision, unlike ExpandPer1. Interval[12.0, 12.9] ends after the upper boundary, so it is not included -->
+			<expression>expand { Interval[10.0, 12.5] } per 1.0</expression>
+			<output>{ Interval[10.0, 10.9], Interval[11.0, 11.9] }</output>
+		</test>
+		<test name="ExpandDecimalPer1D0IntervalOverload" version="1.5">
+			<capability code="interval-operators"/>
+			<expression>expand Interval[10.0, 12.5] per 1.0</expression>
+			<output>{ 10.0, 11.0 }</output>
+		</test>
+		<test name="ExpandIntegerPer1D0" version="1.3">
+			<capability code="interval-operators"/>
+			<!-- The per has no fractional component, so it is compatible with an Integer interval -->
+			<expression>expand { Interval[1, 3] } per 1.0</expression>
+			<output>{ Interval[1, 1], Interval[2, 2], Interval[3, 3] }</output>
 		</test>
 		<test name="ExpandInterval" version="1.3">
 			<capability code="interval-operators"/>
