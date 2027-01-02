@@ -621,6 +621,12 @@
 			<expression>SplitOnMatches('ABC', ',')</expression>
 			<output>{'ABC'}</output>
 		</test>
+		<test name="SplitOnMatchesNullSeparator" version="1.3">
+			<capability code="string-operators" />
+			<!-- A null separator is ignored, as in SplitABNull -->
+			<expression>SplitOnMatches('a,b', null)</expression>
+			<output>{'a,b'}</output>
+		</test>
 	</group>
 	<group name="StartsWith" version="1.0">
 		<capability code="string-operators" />
