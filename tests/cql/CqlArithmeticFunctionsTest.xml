@@ -192,6 +192,7 @@
 			"CQL supports integer values in the range -2^31 to 2^31-1 with a step size of 1."
 			See https://cql.hl7.org/09-b-cqlreference.html#integer-1 -->
 			<expression invalid="semantic">Ceiling(2147483648)</expression>
+			<message code="003-00401" severity="error"/>
 		</test>
 		<test name="CeilingDecimalGreaterThanMaxInteger" version="1.0">
 			<expression>Ceiling(2147483648.2)</expression>
@@ -214,6 +215,7 @@
 			"CQL supports integer values in the range -2^31 to 2^31-1 with a step size of 1."
 			See https://cql.hl7.org/09-b-cqlreference.html#integer-1 -->
 			<expression invalid="semantic">Ceiling(-2147483649)</expression>
+			<message code="003-00401" severity="error"/>
 		</test>
 		<test name="CeilingDecimalLessThanMinInteger" version="1.0">
 			<expression>Ceiling(-2147483649.2)</expression>
@@ -441,6 +443,7 @@
 			"CQL supports integer values in the range -2^31 to 2^31-1 with a step size of 1."
 			See https://cql.hl7.org/09-b-cqlreference.html#integer-1 -->
 			<expression invalid="semantic">Floor(2147483648)</expression>
+			<message code="003-00401" severity="error"/>
 		</test>
 		<test name="FloorDecimalGreaterThanMaxInteger" version="1.0">
 			<expression>Floor(2147483648.2)</expression>
@@ -463,6 +466,7 @@
 			"CQL supports integer values in the range -2^31 to 2^31-1 with a step size of 1."
 			See https://cql.hl7.org/09-b-cqlreference.html#integer-1 -->
 			<expression invalid="semantic">Floor(-2147483649)</expression>
+			<message code="003-00401" severity="error"/>
 		</test>
 		<test name="FloorDecimalLessThanMinInteger" version="1.0">
 			<expression>Floor(-2147483649.2)</expression>
@@ -715,7 +719,8 @@
 			<output>@T00:00:00.000</output>
 		</test>
 		<test name="BooleanMinValue" version="1.0">
-			<expression invalid="true">minimum Boolean</expression>
+			<expression invalid="semantic">minimum Boolean</expression>
+			<message code="003-00601" severity="error"/>
 			<!-- EXPECT: The Minimum operator is not implemented for type Boolean -->
 		</test>
 	</group>
@@ -751,7 +756,8 @@
 			<output>@T23:59:59.999</output>
 		</test>
 		<test name="BooleanMaxValue" version="1.0">
-			<expression invalid="true">maximum Boolean</expression>
+			<expression invalid="semantic">maximum Boolean</expression>
+			<message code="003-00601" severity="error"/>
 			<!-- EXPECT: The Maximum operator is not implemented for type Boolean -->
 		</test>
 	</group>

@@ -97,7 +97,8 @@
 		<test name="DateNullComponentInvalid" version="1.0">
 			<capability code="system.date" />
 			<!-- No component may be specified at a precision below an unspecified precision; the spec gives this expression as "DateInvalid": https://cql.hl7.org/09-b-cqlreference.html#date-1 -->
-			<expression invalid="true">Date(2012, null, 1)</expression>
+			<expression invalid="execution">Date(2012, null, 1)</expression>
+			<message code="100-00402" severity="error"/>
 		</test>
 	</group>
 	<group name="DateTime" version="1.0">
@@ -109,18 +110,21 @@
 		</test>
 		<test name="DateTimeUpperBoundExcept" version="1.0">
 			<capability code="system.datetime" />
-			<expression invalid="true">DateTime(10000, 12, 31, 23, 59, 59, 999)</expression>
+			<expression invalid="execution">DateTime(10000, 12, 31, 23, 59, 59, 999)</expression>
+			<message code="100-00403" severity="error"/>
 			<!-- The year: 10000 falls above the accepted bounds of 0001-9999. -->
 		</test>
 		<test name="DateTimeLowerBoundExcept" version="1.0">
 			<capability code="system.datetime" />
-			<expression invalid="true">DateTime(0000, 1, 1, 0, 0, 0, 0)</expression>
+			<expression invalid="execution">DateTime(0000, 1, 1, 0, 0, 0, 0)</expression>
+			<message code="100-00403" severity="error"/>
 			<!-- The year: 0 falls below the accepted bounds of 0001-9999. -->
 		</test>
 		<test name="DateTimeNullComponentInvalid" version="1.0">
 			<capability code="system.datetime" />
 			<!-- No component may be specified at a precision below an unspecified precision; the spec gives this expression as "DateInvalid": https://cql.hl7.org/09-b-cqlreference.html#datetime-1 -->
-			<expression invalid="true">DateTime(2012, 1, 1, 12, null, 0, 0, -7)</expression>
+			<expression invalid="execution">DateTime(2012, 1, 1, 12, null, 0, 0, -7)</expression>
+			<message code="100-00402" severity="error"/>
 		</test>
 		<test name="DateTimeProper" version="1.0">
 			<capability code="system.datetime" />
@@ -275,7 +279,8 @@
 		<test name="LongUpperBoundExcept" version="1.5">
 			<capability code="system.long" />
 			<!-- 2^63 falls above the accepted upper bound of 2^63-1 for Long: https://cql.hl7.org/09-b-cqlreference.html#long -->
-			<expression invalid="true">9223372036854775808L</expression>
+			<expression invalid="semantic">9223372036854775808L</expression>
+			<message code="003-00401" severity="error"/>
 		</test>
 	</group>
 	<group name="Quantity" version="1.0">
@@ -314,22 +319,26 @@
 		<test name="TimeUpperBoundHours" version="1.0">
 			<capability code="system.time" />
 			<expression invalid="semantic">@T24:59:59.999</expression>
+			<message code="003-00402" severity="error"/>
 			<!-- Translation Error: Invalid date-time input (T24:59:59.999). Use ISO 8601 date time representation (yyyy-MM-ddThh:mm:ss.mmmmZhh:mm). -->
 		</test>
 		<test name="TimeUpperBoundMinutes" version="1.0">
 			<capability code="system.time" />
 			<expression invalid="semantic">@T23:60:59.999</expression>
+			<message code="003-00402" severity="error"/>
 			<!-- Translation Error: Invalid date-time input (T23:60:59.999). Use ISO 8601 date time representation (yyyy-MM-ddThh:mm:ss.mmmmZhh:mm). -->
 		</test>
 		<test name="TimeUpperBoundSeconds" version="1.0">
 			<capability code="system.time" />
 			<expression invalid="semantic">@T23:59:60.999</expression>
+			<message code="003-00402" severity="error"/>
 			<!--Translation Error: Invalid date-time input (T23:59:60.999). Use ISO 8601 date time representation (yyyy-MM-ddThh:mm:ss.mmmmZhh:mm).  -->
 		</test>
 		<test name="TimeNullComponentInvalid" version="1.0">
 			<capability code="system.time" />
 			<!-- No component may be specified at a precision below an unspecified precision; the spec gives this expression as "TimeInvalid": https://cql.hl7.org/09-b-cqlreference.html#time-1 -->
-			<expression invalid="true">Time(12, null, 0, 0)</expression>
+			<expression invalid="execution">Time(12, null, 0, 0)</expression>
+			<message code="100-00402" severity="error"/>
 		</test>
 		<test name="TimeMillisParsing" version="1.0">
 			<capability code="system.time" />

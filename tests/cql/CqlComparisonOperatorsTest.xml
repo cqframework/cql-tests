@@ -1046,12 +1046,14 @@
 		</test>
 		<test name="EquivTupleJohnJohnFalse" version="1.5">
 			<capability code="tuple"/>
-			<expression invalid="true">Tuple { Id : 1, Name : 'John', Position: 'Shift Manager' } ~ Tuple { Id : 1, Name : 'John' }</expression>
+			<expression invalid="semantic">Tuple { Id : 1, Name : 'John', Position: 'Shift Manager' } ~ Tuple { Id : 1, Name : 'John' }</expression>
+			<message code="003-00205" severity="error"/>
 			<!-- EXPECT: Could not resolve call to operator Equivalent with signature (tuple{Id:System.Integer,Name:System.String,Position:System.String},tuple{Id:System.Integer,Name:System.String}). -->
 		</test>
 		<test name="EquivTupleJohnJohnFalse2" version="1.5">
 			<capability code="tuple"/>
-			<expression invalid="true">Tuple { Id : 1, Name : 'John' } ~ Tuple { Id : 1, Name : 'John', Position: 'Shift Manager' }</expression>
+			<expression invalid="semantic">Tuple { Id : 1, Name : 'John' } ~ Tuple { Id : 1, Name : 'John', Position: 'Shift Manager' }</expression>
+			<message code="003-00205" severity="error"/>
 			<!-- EXPECT: Could not resolve call to operator Equivalent with signature (tuple{Id:System.Integer,Name:System.String},tuple{Id:System.Integer,Name:System.String,Position:System.String}). -->
 		</test>
 		<test name="EquivTupleJohnJane" version="1.5">

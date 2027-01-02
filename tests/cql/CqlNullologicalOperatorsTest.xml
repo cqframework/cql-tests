@@ -87,6 +87,7 @@
 			<capability code="nullological-operators" />
 			<!-- invalid: more than 5 inputs must be represented as a list, so there is no matching overload; per CQL spec "Coalesce" (https://cql.hl7.org/09-b-cqlreference.html#coalesce): "more than 5 inputs must be represented as list" -->
 			<expression invalid="semantic">Coalesce(null, 15, null, null, null, null)</expression>
+			<message code="003-00205" severity="error"/>
 		</test>
 	</group>
 	<group name="IsNull" version="1.0">

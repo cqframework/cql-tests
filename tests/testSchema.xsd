@@ -147,6 +147,11 @@
 					<xs:documentation>The expected output of the test.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
+			<xs:element name="message" type="Message" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>A message that the test is expected to produce. Other messages may also be produced.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 			<xs:element name="notes" type="xs:string" minOccurs="0" maxOccurs="1">
 				<xs:annotation>
 					<xs:documentation>Notes about the test. These notes should be included with the test output if the test fails.</xs:documentation>
@@ -209,7 +214,7 @@
 			<xs:extension base="xs:string">
 				<xs:attribute name="invalid" type="InvalidType">
 					<xs:annotation>
-						<xs:documentation>Indicates whether the expression is expected to evaluate successfully, produce a runtime error, or produce a semantic error.</xs:documentation>
+						<xs:documentation>Indicates whether the expression is expected to evaluate successfully, or to produce an error, and if so, which kind of error.</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 			</xs:extension>
@@ -227,7 +232,7 @@
 			<xs:extension base="xs:string">
 				<xs:attribute name="invalid" type="InvalidType">
 					<xs:annotation>
-						<xs:documentation>Indicates whether the library is expected to translate/evaluate successfully, or to produce a syntax, semantic, or runtime error.</xs:documentation>
+						<xs:documentation>Indicates whether the library is expected to translate and evaluate successfully, or to produce an error, and if so, which kind of error.</xs:documentation>
 					</xs:annotation>
 				</xs:attribute>
 			</xs:extension>
@@ -249,6 +254,25 @@
 			</xs:extension>
 		</xs:simpleContent>
 	</xs:complexType>
+	<xs:complexType name="Message">
+		<xs:annotation>
+			<xs:documentation>
+				An error, warning or informational message that the test is expected to produce. A test that expects
+				an error also says which kind of error with the 'invalid' attribute. A test that is expected to
+				evaluate successfully can have both outputs and messages with a severity of 'info' or 'warning'.
+			</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="code" type="MessageCodeType" use="required">
+			<xs:annotation>
+				<xs:documentation>The code of the message.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="severity" type="SeverityType" use="required">
+			<xs:annotation>
+				<xs:documentation>The severity of the message.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
 	<xs:simpleType name="OutputType">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="boolean"/>
@@ -269,16 +293,43 @@
 				<xs:annotation><xs:documentation>Indicates the test is expected to evaluate successfully.</xs:documentation></xs:annotation>
 			</xs:enumeration>
 			<xs:enumeration value="syntax">
-				<xs:annotation><xs:documentation>Indicates the test is expected to produce a syntax error.</xs:documentation></xs:annotation>
+				<xs:annotation><xs:documentation>Indicates the test is expected to produce a lexical or syntax error. This is a more specific form of 'semantic'.</xs:documentation></xs:annotation>
 			</xs:enumeration>
 			<xs:enumeration value="semantic">
-				<xs:annotation><xs:documentation>Indicates the test is expected to produce a semantic error.</xs:documentation></xs:annotation>
+				<xs:annotation><xs:documentation>Indicates the test is expected to produce a compile-time error, i.e. an error reported by the lexer, the parser, or semantic analysis.</xs:documentation></xs:annotation>
 			</xs:enumeration>
 			<xs:enumeration value="execution">
-				<xs:annotation><xs:documentation>Indicates the test is expected to produce an execution error.</xs:documentation></xs:annotation>
+				<xs:annotation><xs:documentation>Indicates the test is expected to translate successfully, and then to produce a run-time error.</xs:documentation></xs:annotation>
 			</xs:enumeration>
 			<xs:enumeration value="true">
-				<xs:annotation><xs:documentation>Indicates the test is expected to produce a runtime error.</xs:documentation></xs:annotation>
+				<xs:annotation><xs:documentation>Indicates the test is expected to produce an error of any kind.</xs:documentation></xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessageCodeType">
+		<xs:annotation>
+			<xs:documentation>A code from the CQL Message Codes code system (http://cql.hl7.org/CodeSystem/cql-message-codes), e.g. '003-00201'. The codes used in these tests are proposed in https://jira.hl7.org/browse/FHIR-60606.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[0-9]{3}-[0-9]{5}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SeverityType">
+		<xs:annotation>
+			<xs:documentation>A code from the CQL Message Severity Codes code system (http://cql.hl7.org/CodeSystem/cql-message-severity-codes).</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="info">
+				<xs:annotation><xs:documentation>The message is informational, and does not indicate a problem.</xs:documentation></xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="warning">
+				<xs:annotation><xs:documentation>The message indicates a problem that should be addressed, but processing can continue.</xs:documentation></xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="error">
+				<xs:annotation><xs:documentation>The message indicates a problem that prevents at least some processing from being completed.</xs:documentation></xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="fatal">
+				<xs:annotation><xs:documentation>The message indicates a problem that stopped processing completely.</xs:documentation></xs:annotation>
 			</xs:enumeration>
 		</xs:restriction>
 	</xs:simpleType>

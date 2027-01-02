@@ -142,13 +142,15 @@
 		</test>
 		<test name="Integer2Pow31" version="1.0">
 			<capability code="literals"/>
-			<expression invalid="true">2147483648</expression>
+			<expression invalid="semantic">2147483648</expression>
+			<message code="003-00401" severity="error"/>
 			<!-- TODO: Have a nicer error of our own rather than internal Java exception. -->
 			<!-- EXPECT: java.lang.NumberFormatException: For input string: "2147483648" -->
 		</test>
 		<test name="IntegerPos2Pow31" version="1.0">
 			<capability code="literals"/>
-			<expression invalid="true">+2147483648</expression>
+			<expression invalid="semantic">+2147483648</expression>
+			<message code="003-00401" severity="error"/>
 			<!-- TODO: Have a nicer error of our own rather than internal Java exception. -->
 			<!-- EXPECT: java.lang.NumberFormatException: For input string: "2147483648" -->
 		</test>
@@ -165,19 +167,22 @@
 		</test>
 		<test name="Integer2Pow31ToInf1" version="1.0">
 			<capability code="literals"/>
-			<expression invalid="true">2147483649</expression>
+			<expression invalid="semantic">2147483649</expression>
+			<message code="003-00401" severity="error"/>
 			<!-- TODO: Have a nicer error of our own rather than internal Java exception. -->
 			<!-- EXPECT: java.lang.NumberFormatException: For input string: "2147483649" -->
 		</test>
 		<test name="IntegerPos2Pow31ToInf1" version="1.0">
 			<capability code="literals"/>
-			<expression invalid="true">+2147483649</expression>
+			<expression invalid="semantic">+2147483649</expression>
+			<message code="003-00401" severity="error"/>
 			<!-- TODO: Have a nicer error of our own rather than internal Java exception. -->
 			<!-- EXPECT: java.lang.NumberFormatException: For input string: "2147483649" -->
 		</test>
 		<test name="IntegerNeg2Pow31ToInf1" version="1.0">
 			<capability code="literals"/>
-			<expression invalid="true">-2147483649</expression>
+			<expression invalid="semantic">-2147483649</expression>
+			<message code="003-00401" severity="error"/>
 			<!-- TODO: Have a nicer error of our own rather than internal Java exception. -->
 			<!-- EXPECT: java.lang.NumberFormatException: For input string: "-2147483649" -->
 		</test>

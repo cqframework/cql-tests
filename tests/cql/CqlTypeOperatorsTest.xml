@@ -273,6 +273,7 @@
 			<capability code="type-operators" />
 			<!-- ToChars takes a String argument; an Integer argument is a translation error -->
 			<expression invalid="semantic">ToChars(123)</expression>
+			<message code="003-00205" severity="error"/>
 		</test>
 	</group>
 	<group name="ToConcept" version="1.0">
