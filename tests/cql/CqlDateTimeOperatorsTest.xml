@@ -977,6 +977,51 @@
 			<expression>years between @2012-02-29T12:34:56 and @2014-02-28T12:34:56</expression>
 			<output>2</output>
 		</test>
+		<!-- A month or year ends at the same time of day on the last day of the ending month if the same calendar date
+		     doesn't exist in that month: https://cql.hl7.org/15-h-timeintervalcalculations.html#calculating-duration-in-months -->
+		<test name="MonthsBetweenMonthEnd" version="1.4">
+			<capability code="date-and-time-operators.duration"/>
+			<expression>months between @2024-01-31 and @2024-02-29</expression>
+			<output>1</output>
+		</test>
+		<test name="MonthsBetweenMonthEnd30" version="1.4">
+			<capability code="date-and-time-operators.duration"/>
+			<expression>months between @2024-03-31 and @2024-04-30</expression>
+			<output>1</output>
+		</test>
+		<test name="MonthsBetweenAddOneMonth" version="1.4">
+			<capability code="date-and-time-operators.duration"/>
+			<expression>months between @2024-01-31 and (@2024-01-31 + 1 month)</expression>
+			<output>1</output>
+		</test>
+		<test name="MonthsBetweenMonthEndNegative" version="1.4">
+			<capability code="date-and-time-operators.duration"/>
+			<!-- The same interval as MonthsBetweenMonthEnd, in the opposite direction -->
+			<expression>months between @2024-02-29 and @2024-01-31</expression>
+			<output>-1</output>
+		</test>
+		<test name="MonthsBetweenMonthEndDateTime" version="1.4">
+			<capability code="date-and-time-operators.duration"/>
+			<expression>months between @2024-01-31T10:00:00.000Z and @2024-02-29T10:00:00.000Z</expression>
+			<output>1</output>
+		</test>
+		<test name="MonthsBetweenMonthEndEarlierTime" version="1.4">
+			<capability code="date-and-time-operators.duration"/>
+			<!-- The month ends at 10:00 on February 29 -->
+			<expression>months between @2024-01-31T10:00:00.000Z and @2024-02-29T09:00:00.000Z</expression>
+			<output>0</output>
+		</test>
+		<test name="YearsBetweenLeapDayEarlierTime" version="1.4">
+			<capability code="date-and-time-operators.duration"/>
+			<!-- The year ends at 12:00 on February 28 -->
+			<expression>years between @2000-02-29T12:00:00.000Z and @2001-02-28T09:00:00.000Z</expression>
+			<output>0</output>
+		</test>
+		<test name="YearsBetweenLeapDayNextDayEarlierTime" version="1.4">
+			<capability code="date-and-time-operators.duration"/>
+			<expression>years between @2000-02-29T12:00:00.000Z and @2001-03-01T09:00:00.000Z</expression>
+			<output>1</output>
+		</test>
 		<test name="DateTimeDurationBetweenMonth" version="1.4">
 		  	<capability code="date-and-time-operators.duration"/>
 			<expression>months between @2014-01-31 and @2014-02-01</expression>

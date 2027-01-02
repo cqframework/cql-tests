@@ -99,6 +99,19 @@
 			<!-- No component may be specified at a precision below an unspecified precision; the spec gives this expression as "DateInvalid": https://cql.hl7.org/09-b-cqlreference.html#date-1 -->
 			<expression invalid="true">Date(2012, null, 1)</expression>
 		</test>
+		<test name="DateInvalidLeapDay" version="1.0">
+			<capability code="system.date"/>
+			<!-- There is no February 29 in 2023 -->
+			<expression invalid="true">Date(2023, 2, 29)</expression>
+		</test>
+		<test name="DateInvalidMonth" version="1.0">
+			<capability code="system.date"/>
+			<expression invalid="true">Date(2023, 13, 1)</expression>
+		</test>
+		<test name="DateInvalidDay" version="1.0">
+			<capability code="system.date"/>
+			<expression invalid="true">Date(2023, 1, 32)</expression>
+		</test>
 	</group>
 	<group name="DateTime" version="1.0">
 		<capability code="system.datetime" />
@@ -121,6 +134,11 @@
 			<capability code="system.datetime" />
 			<!-- No component may be specified at a precision below an unspecified precision; the spec gives this expression as "DateInvalid": https://cql.hl7.org/09-b-cqlreference.html#datetime-1 -->
 			<expression invalid="true">DateTime(2012, 1, 1, 12, null, 0, 0, -7)</expression>
+		</test>
+		<test name="DateTimeInvalidLeapDay" version="1.0">
+			<capability code="system.datetime"/>
+			<!-- There is no February 29 in 2023 -->
+			<expression invalid="true">DateTime(2023, 2, 29, 0, 0, 0, 0, 0)</expression>
 		</test>
 		<test name="DateTimeProper" version="1.0">
 			<capability code="system.datetime" />
