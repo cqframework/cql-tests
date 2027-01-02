@@ -575,5 +575,29 @@
 			<expression>GeometricMean({ null, null, null })</expression>
 			<output>null</output>
 		</test>
+		<test name="GeometricMeanRounded" version="1.5">
+			<!-- 1 / Count(X) has to be rounded, so the result is compared within a tolerance -->
+			<expression>Round(GeometricMean({ 1.0, 2.0, 4.0 }), 6)</expression>
+			<output>2.0</output>
+		</test>
+		<test name="GeometricMeanWithZero" version="1.5">
+			<expression>GeometricMean({ 0.0, 4.0 })</expression>
+			<output>0.0</output>
+		</test>
+		<test name="GeometricMeanProductOverflow" version="1.5">
+			<!-- The product, 10^30, is outside the required range of Decimal: the result is null, or the mean if the implementation can calculate it -->
+			<expression>Round(Coalesce(GeometricMean({ 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0 }), 100.0), 3)</expression>
+			<output>100.0</output>
+		</test>
+		<test name="GeometricMeanProductUnderflow" version="1.5">
+			<!-- The product, 10^-30, is smaller than the required step size of Decimal: the result is null, or the mean if the implementation can calculate it. It is not 0. -->
+			<expression>Round(Coalesce(GeometricMean({ 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 0.001 }), 0.001), 8)</expression>
+			<output>0.001</output>
+		</test>
+		<test name="GeometricMeanNegativeProduct" version="1.5">
+			<!-- The square root of -16 cannot be calculated -->
+			<expression>GeometricMean({ -2.0, 8.0 })</expression>
+			<output>null</output>
+		</test>
 	</group>
 </tests>
