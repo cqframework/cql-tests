@@ -1065,8 +1065,9 @@
 		<test name="DateTimeDurationBetweenUncertainDiv" version="1.4">
 		  	<capability code="date-and-time-operators.duration"/>
 		  	<capability code="uncertainty-intervals"/>
-			<expression invalid="true">(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
 				div (months between DateTime(2005) and DateTime(2006, 5))</expression>
+			<output>Interval[ 1, 11 ]</output>
 		</test>
 		<test name="DateTimeDurationBetweenMonthUncertain" version="1.4">
 		  	<capability code="date-and-time-operators.duration"/>
@@ -1219,6 +1220,293 @@
 		  	<capability code="uncertainty-intervals"/>
 			<expression>days between DateTime(2017, 3, 12, 0, 0, 0, 0, -7.0) and DateTime(2017, 3, 13, 0, 0, 0, 0, -6.0)</expression>
 			<output>1</output>
+		</test>
+		<!-- Operations on uncertainties, and when a duration is uncertain: https://github.com/cqframework/cql-tests/issues/218 -->
+		<test name="DateTimeDurationBetweenUncertainDivByRangeIncludingZero" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- The divisor is 0 or 1, so the range of possible results cannot be determined -->
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				div (months between DateTime(2014, 1) and DateTime(2014, 2))</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainDivByInteger" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) div 4</expression>
+			<output>Interval[ 4, 11 ]</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainMod" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) mod 7</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainModOfInteger" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>100 mod (months between DateTime(2005) and DateTime(2006, 5))</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainDivide" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- The result of / is a Decimal, and an uncertainty is only ever over Integers -->
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) / 2</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainNegate" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>-(days between DateTime(2014, 1, 15) and DateTime(2014, 2))</expression>
+			<output>Interval[ -44, -16 ]</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainAbs" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- The difference is some value from -14 to 14 -->
+			<expression>Abs((days between DateTime(2014, 1, 15) and DateTime(2014, 2)) - 30)</expression>
+			<output>Interval[ 0, 14 ]</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainAddInteger" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) + 1</expression>
+			<output>Interval[ 17, 45 ]</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainSubtractFromInteger" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>100 - (days between DateTime(2014, 1, 15) and DateTime(2014, 2))</expression>
+			<output>Interval[ 56, 84 ]</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainMultiplyByInteger" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) * 2</expression>
+			<output>Interval[ 32, 88 ]</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainSum" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>Sum({ days between DateTime(2014, 1, 15) and DateTime(2014, 2),
+				months between DateTime(2005) and DateTime(2006, 5) })</expression>
+			<output>Interval[ 20, 60 ]</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainMax" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>Max({ days between DateTime(2014, 1, 15) and DateTime(2014, 2), 5 })</expression>
+			<output>Interval[ 16, 44 ]</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainMin" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>Min({ days between DateTime(2014, 1, 15) and DateTime(2014, 2), 5 })</expression>
+			<output>5</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainMaxOverlapping" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- The ranges overlap, so the result cannot be determined -->
+			<expression>Max({ days between DateTime(2014, 1, 15) and DateTime(2014, 2), 20 })</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainMinOverlapping" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- The ranges overlap, so the result cannot be determined -->
+			<expression>Min({ days between DateTime(2014, 1, 15) and DateTime(2014, 2), 20 })</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainInTrue" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) in Interval[10, 50]</expression>
+			<output>true</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainInNull" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) in Interval[20, 30]</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainInFalse" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) in Interval[50, 60]</expression>
+			<output>false</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainBetweenTrue" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) between 10 and 50</expression>
+			<output>true</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainBetweenNull" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) between 20 and 30</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainIsNull" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- An uncertainty is a value -->
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) is null</expression>
+			<output>false</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainCoalesce" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>Coalesce(days between DateTime(2014, 1, 15) and DateTime(2014, 2), 0)</expression>
+			<output>Interval[ 16, 44 ]</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainIsInteger" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- An uncertainty does not change the type of the expression -->
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) is Integer</expression>
+			<output>true</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainToString" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>ToString(days between DateTime(2014, 1, 15) and DateTime(2014, 2))</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainToDecimal" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>ToDecimal(days between DateTime(2014, 1, 15) and DateTime(2014, 2))</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainToLong" version="1.5">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+		  	<capability code="system.long"/>
+			<expression>ToLong(days between DateTime(2014, 1, 15) and DateTime(2014, 2))</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainToQuantity" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>ToQuantity(days between DateTime(2014, 1, 15) and DateTime(2014, 2))</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainGreaterDecimal" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- The Integer operand is implicitly converted to Decimal, which is null for an uncertainty -->
+			<expression>(days between DateTime(2014, 1, 15) and DateTime(2014, 2)) &gt; 20.5</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainIndexer" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- The index is 0 or 1 -->
+			<expression>{ 'a', 'b', 'c' }[months between DateTime(2014, 1) and DateTime(2014, 2)]</expression>
+			<output>null</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainInList" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- An uncertainty is kept as an element of a list -->
+			<expression>{ days between DateTime(2014, 1, 15) and DateTime(2014, 2) }[0] &gt; 2</expression>
+			<output>true</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainInTuple" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- An uncertainty is kept as an element of a tuple -->
+			<expression>Tuple { elapsed: days between DateTime(2014, 1, 15) and DateTime(2014, 2) }.elapsed &gt; 2</expression>
+			<output>true</output>
+		</test>
+		<test name="DateTimeDurationBetweenUncertainInIf" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>(if true then days between DateTime(2014, 1, 15) and DateTime(2014, 2) else 0) &gt; 2</expression>
+			<output>true</output>
+		</test>
+		<test name="DateDurationBetweenMonthsUncertainDay" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- @2012 can be as late as 2012-12-31, which is 11 whole months after 2012-01-02 -->
+			<expression>months between @2012-01-02 and @2012</expression>
+			<output>Interval[ 0, 11 ]</output>
+		</test>
+		<test name="DateDurationBetweenMonthsBothToTheMonth" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- 2012-01-31 to 2012-03-01 is 1 whole month, and 2012-01-01 to 2012-03-31 is 2 -->
+			<expression>months between @2012-01 and @2012-03</expression>
+			<output>Interval[ 1, 2 ]</output>
+		</test>
+		<test name="DateTimeDurationBetweenDaysBothToTheDay" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- A DateTime is uncertain through milliseconds -->
+			<expression>days between DateTime(2024, 1, 1) and DateTime(2024, 1, 10)</expression>
+			<output>Interval[ 8, 9 ]</output>
+		</test>
+		<test name="DateDurationBetweenDaysBothToTheDay" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- A Date that specifies the day is exact -->
+			<expression>days between @2024-01-01 and @2024-01-10</expression>
+			<output>9</output>
+		</test>
+		<test name="DurationInDaysDateAndDateTime" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- The Date is implicitly converted to a DateTime, which leaves its time components unspecified -->
+			<expression>days between @2014-01-15 and @2014-02-01T00:00:00.000</expression>
+			<output>Interval[ 16, 17 ]</output>
+		</test>
+		<test name="DurationInYearsDateAndDateTime" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>years between @2009-03-01 and @2027-03-01T00:00:00.000</expression>
+			<output>Interval[ 17, 18 ]</output>
+		</test>
+		<test name="DurationInYearsDateAndDateFromDateTime" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>years between @2009-03-01 and date from @2027-03-01T00:00:00.000</expression>
+			<output>18</output>
+		</test>
+		<test name="DurationInHoursSecondsAndMilliseconds" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- A value specified to seconds is exact, except when calculating a duration in milliseconds -->
+			<expression>hours between @2012-01-01T01:00:00 and @2012-01-01T02:00:00.0</expression>
+			<output>1</output>
+		</test>
+		<test name="DurationInMillisecondsSecondsAndMilliseconds" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>milliseconds between @2012-01-01T01:00:00 and @2012-01-01T01:00:01.500</expression>
+			<output>Interval[ 501, 1500 ]</output>
+		</test>
+		<test name="AgeInYearsAtDateAndDateTime" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- On the 18th birthday the age is 17 or 18, because the birth date is implicitly converted to a DateTime -->
+			<expression>CalculateAgeInYearsAt(@2009-03-01, @2027-03-01T00:00:00.000) &gt;= 18</expression>
+			<output>null</output>
+		</test>
+		<test name="AgeInYearsAtDateAndDateFromDateTime" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<expression>CalculateAgeInYearsAt(@2009-03-01, date from @2027-03-01T00:00:00.000) &gt;= 18</expression>
+			<output>true</output>
+		</test>
+		<test name="AgeInYearsAtUncertainBirthDate" version="1.4">
+		  	<capability code="date-and-time-operators.duration"/>
+		  	<capability code="uncertainty-intervals"/>
+			<!-- The birth date can be as late as 2009-12-31 -->
+			<expression>CalculateAgeInYearsAt(@2009, @2027-03-01)</expression>
+			<output>Interval[ 17, 18 ]</output>
 		</test>
 	</group>
 	<group name="Now" version="1.4">
