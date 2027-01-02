@@ -252,4 +252,81 @@
         </test>
     </group>
 
+    <!-- ================================================================
+         Specific evaluation timezone offset
+         Each test sets the timezone offset of the evaluation request
+         timestamp, so the expected results can depend on it.
+         ================================================================ -->
+    <group name="Specific evaluation timezone offset" version="1.4">
+        <capability code="timezone-offset"/>
+        <capability code="default-timezone-offset-to-request"/>
+
+        <test name="EvaluationOffset_Literal_WholeHour" version="1.4" evaluationTimezoneOffset="+03:00">
+            <capability code="timezone-offset"/>
+            <capability code="default-timezone-offset-to-request"/>
+            <capability code="date-and-time-operators.from"/>
+            <expression>timezoneoffset from @2012-04-01T00:00</expression>
+            <output>3.0</output>
+        </test>
+
+        <test name="EvaluationOffset_Literal_HalfHour" version="1.4" evaluationTimezoneOffset="+05:30">
+            <capability code="timezone-offset"/>
+            <capability code="default-timezone-offset-to-request"/>
+            <capability code="date-and-time-operators.from"/>
+            <expression>timezoneoffset from @2012-04-01T00:00</expression>
+            <output>5.5</output>
+        </test>
+
+        <test name="EvaluationOffset_Constructor_HalfHour" version="1.4" evaluationTimezoneOffset="+05:30">
+            <capability code="timezone-offset"/>
+            <capability code="default-timezone-offset-to-request"/>
+            <capability code="date-and-time-operators.from"/>
+            <capability code="date-and-time-operators.datetime"/>
+            <expression>timezoneoffset from DateTime(2012, 4, 1, 0, 0)</expression>
+            <output>5.5</output>
+        </test>
+
+        <test name="EvaluationOffset_ToDateTimeOfDate" version="1.4" evaluationTimezoneOffset="+03:00">
+            <capability code="timezone-offset"/>
+            <capability code="default-timezone-offset-to-request"/>
+            <capability code="date-and-time-operators.from"/>
+            <!--
+              ToDateTime(Date) uses the timezone offset of the request:
+              https://cql.hl7.org/03-developersguide.html#explicit-conversion
+            -->
+            <expression>timezoneoffset from ToDateTime(@2012-04-01)</expression>
+            <output>3.0</output>
+        </test>
+
+        <test name="EvaluationOffset_ToDateTimeOfString" version="1.4" evaluationTimezoneOffset="+03:00">
+            <capability code="timezone-offset"/>
+            <capability code="default-timezone-offset-to-request"/>
+            <capability code="date-and-time-operators.from"/>
+            <expression>timezoneoffset from ToDateTime('2012-04-01T00:00:00.000')</expression>
+            <output>3.0</output>
+        </test>
+
+        <test name="EvaluationOffset_ToString" version="1.4" evaluationTimezoneOffset="+03:00">
+            <capability code="timezone-offset"/>
+            <capability code="default-timezone-offset-to-request"/>
+            <capability code="string-operators"/>
+            <capability code="date-and-time-operators.datetime"/>
+            <expression>ToString(DateTime(2000, 1, 1, 15, 25, 25, 300))</expression>
+            <output>'2000-01-01T15:25:25.300+03:00'</output>
+        </test>
+
+        <test name="EvaluationOffset_TimeFromIsNormalized" version="1.4" evaluationTimezoneOffset="+03:00">
+            <capability code="timezone-offset"/>
+            <capability code="default-timezone-offset-to-request"/>
+            <capability code="date-and-time-operators.from"/>
+            <!--
+              When extracting the Time from a DateTime value, the value is normalized
+              to the timezone offset of the evaluation request timestamp:
+              https://cql.hl7.org/02-authorsguide.html#extracting-date-and-time-components
+            -->
+            <expression>time from @2012-04-01T00:00:00.000Z</expression>
+            <output>@T03:00:00.000</output>
+        </test>
+    </group>
+
 </tests>

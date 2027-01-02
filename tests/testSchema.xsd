@@ -198,6 +198,16 @@
 				<xs:documentation>If present, the name of an input file containing input data for the test.</xs:documentation>
 			</xs:annotation>
 		</xs:attribute>
+		<xs:attribute name="evaluationDateTime" type="EvaluationDateTimeType" use="optional">
+			<xs:annotation>
+				<xs:documentation>The evaluation request timestamp to evaluate the test at. This is the value that Now(), Today(), and TimeOfDay() are based on, and its timezone offset is the default for DateTime values that do not specify one. If not present, the test can be evaluated at any date and time. Must not be used with 'evaluationTimezoneOffset', because the timestamp includes an offset.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="evaluationTimezoneOffset" type="TimezoneOffsetType" use="optional">
+			<xs:annotation>
+				<xs:documentation>The timezone offset of the evaluation request timestamp to evaluate the test at, for tests that depend on the offset but not on the date and time. If neither this nor 'evaluationDateTime' is present, the offset is UTC.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
 		<xs:attribute name="predicate" type="xs:boolean">
 			<xs:annotation>
 				<xs:documentation>True if this test represents a predicate.</xs:documentation>
@@ -280,6 +290,22 @@
 			<xs:enumeration value="true">
 				<xs:annotation><xs:documentation>Indicates the test is expected to produce a runtime error.</xs:documentation></xs:annotation>
 			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="EvaluationDateTimeType">
+		<xs:annotation>
+			<xs:documentation>A date and time with a timezone offset, e.g. '2014-01-01T23:30:15.123-07:00'.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:dateTime">
+			<xs:pattern value=".+(Z|[+\-][0-9]{2}:[0-9]{2})"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TimezoneOffsetType">
+		<xs:annotation>
+			<xs:documentation>A timezone offset, either 'Z' for UTC, or hours and minutes, e.g. '-07:00'.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="Z|[+\-](0[0-9]|1[0-3]):[0-5][0-9]|[+\-]14:00"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="ModeType">
