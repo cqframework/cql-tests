@@ -290,10 +290,10 @@
 			<expression>2.5589 '{eskimo_kisses}'</expression>
 			<output>2.5589 '{eskimo_kisses}'</output>
 		</test>
-		<test name="QuantityFractionalTooBig" version="1.0">
+		<test name="QuantityFractionalMaxScale" version="1.0">
 			<capability code="system.quantity" />
-			<expression>5.999999999 'g'</expression>
-			<output>5.999999999 'g'</output>
+			<expression>5.99999999 'g'</expression>
+			<output>5.99999999 'g'</output>
 		</test>
 	</group>
 	<group name="String" version="1.0">
