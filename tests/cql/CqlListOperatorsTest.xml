@@ -24,6 +24,7 @@
 			<expression>({'back', 'aardvark', 'alligator', 'zebra', 'iguana', 'Wolf', 'Armadillo'}) sls sort desc</expression>
 			<output>{'zebra', 'iguana', 'back', 'alligator', 'aardvark', 'Wolf', 'Armadillo'}</output>
 		</test>
+		<!-- Date, DateTime and Time values sort by their earliest possible value, and then by precision, so a less precise value sorts lower than a more precise one that starts at the same time. Descending is the reverse of ascending. See https://github.com/cqframework/cql-tests/issues/168 -->
 		<test name="SortDatesAsc" version="1.0">
 			<capability code="list-operators" />
 			<expression>({ DateTime(2012, 10, 5, 10), DateTime(2012, 1, 1), DateTime(2012, 1, 1, 12), DateTime(2012, 10, 5) }) S sort asc</expression>
@@ -33,6 +34,59 @@
 			<capability code="list-operators" />
 			<expression>({ DateTime(2012, 10, 5, 10), DateTime(2012, 1, 1), DateTime(2012, 1, 1, 12), DateTime(2012, 10, 5) }) S sort desc</expression>
 			<output>{ @2012-10-05T10, @2012-10-05T, @2012-01-01T12, @2012-01-01T }</output>
+		</test>
+		<!-- Compared in the expression, so that the result does not depend on how the offset of a DateTime is reported. -->
+		<test name="SortDateTimesSameStartAsc" version="1.0">
+			<capability code="list-operators" />
+			<expression>(({ @2012-01-01T00:00, @2012-01-01T12, @2012-01T, @2012-06-15T, @2012-01-01T, @2012T, @2012-01-01T00 }) S sort asc) = { @2012T, @2012-01T, @2012-01-01T, @2012-01-01T00, @2012-01-01T00:00, @2012-01-01T12, @2012-06-15T }</expression>
+			<output>true</output>
+		</test>
+		<test name="SortDateTimesSameStartDesc" version="1.0">
+			<capability code="list-operators" />
+			<expression>(({ @2012-01-01T00:00, @2012-01-01T12, @2012-01T, @2012-06-15T, @2012-01-01T, @2012T, @2012-01-01T00 }) S sort desc) = { @2012-06-15T, @2012-01-01T12, @2012-01-01T00:00, @2012-01-01T00, @2012-01-01T, @2012-01T, @2012T }</expression>
+			<output>true</output>
+		</test>
+		<test name="SortDatesMixedPrecisionAsc" version="1.0">
+			<capability code="list-operators" />
+			<expression>({ @2012-01-02, @2012-01, @2012, @2012-01-01 }) S sort asc</expression>
+			<output>{ @2012, @2012-01, @2012-01-01, @2012-01-02 }</output>
+		</test>
+		<test name="SortDatesMixedPrecisionDesc" version="1.0">
+			<capability code="list-operators" />
+			<expression>({ @2012-01-02, @2012-01, @2012, @2012-01-01 }) S sort desc</expression>
+			<output>{ @2012-01-02, @2012-01-01, @2012-01, @2012 }</output>
+		</test>
+		<!-- The inputs are in different orders, so that an engine without a rule for times whose comparison is null is less likely to pass both tests because of its sort algorithm. -->
+		<test name="SortTimesMixedPrecisionAsc" version="1.0">
+			<capability code="list-operators" />
+			<expression>({ @T10:00, @T10, @T10:30, @T10:15 }) S sort asc</expression>
+			<output>{ @T10, @T10:00, @T10:15, @T10:30 }</output>
+		</test>
+		<test name="SortTimesMixedPrecisionDesc" version="1.0">
+			<capability code="list-operators" />
+			<expression>({ @T10:30, @T10, @T10:15, @T10:00 }) S sort desc</expression>
+			<output>{ @T10:30, @T10:15, @T10:00, @T10 }</output>
+		</test>
+		<!-- Nulls are lower than any non-null value: https://cql.hl7.org/02-authorsguide.html#sorting -->
+		<test name="SortNullsAsc" version="1.0">
+			<capability code="list-operators" />
+			<expression>({ 2, null, 1 }) S sort asc</expression>
+			<output>{ null, 1, 2 }</output>
+		</test>
+		<test name="SortNullsDesc" version="1.0">
+			<capability code="list-operators" />
+			<expression>({ 2, null, 1 }) S sort desc</expression>
+			<output>{ 2, 1, null }</output>
+		</test>
+		<test name="SortDateTimesNullAsc" version="1.0">
+			<capability code="list-operators" />
+			<expression>({ @2012-01-01T, null, @2012T }) S sort asc</expression>
+			<output>{ null, @2012T, @2012-01-01T }</output>
+		</test>
+		<test name="SortDateTimesNullDesc" version="1.0">
+			<capability code="list-operators" />
+			<expression>({ @2012-01-01T, null, @2012T }) S sort desc</expression>
+			<output>{ @2012-01-01T, @2012T, null }</output>
 		</test>
 		<test name="intList" version="1.0">
 			<capability code="list-operators" />
