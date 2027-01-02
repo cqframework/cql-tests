@@ -462,11 +462,15 @@
 		<capability code="date-and-time-operators"/>
 		<test name="HighBoundaryDecimal" version="1.4">
 			<expression>HighBoundary(1.587, 8)</expression>
-			<output>1.58799999</output>
+			<output>1.58750000</output>
 		</test>
 		<test name="HighBoundaryDateMonth" version="1.4">
 			<expression>HighBoundary(@2014, 6)</expression>
 			<output>@2014-12</output>
+		</test>
+		<test name="HighBoundaryDateNullPrecision" version="1.4">
+			<expression>HighBoundary(@2014, null)</expression>
+			<output>@2014-12-31</output>
 		</test>
 		<test name="HighBoundaryDateTimeMillisecond" version="1.4">
 			<expression>HighBoundary(@2014-01-01T08, 17)</expression>
@@ -482,7 +486,32 @@
 		</test>
 		<test name="HighBoundaryNullPrecision">
 			<expression>HighBoundary(1.58888, null)</expression>
-			<output>1.58888999</output>
+			<output>1.58888500</output>
+		</test>
+		<!-- A Decimal boundary is half a step either side of the last digit given, so 1.587 is from 1.5865 to 1.5875 -->
+		<test name="HighBoundaryDecimalPrecision6" version="1.4">
+			<expression>HighBoundary(1.587, 6)</expression>
+			<output>1.587500</output>
+		</test>
+		<test name="HighBoundaryDecimalPrecision2" version="1.4">
+			<expression>HighBoundary(1.587, 2)</expression>
+			<output>1.59</output>
+		</test>
+		<test name="HighBoundaryDecimalPrecision0" version="1.4">
+			<expression>HighBoundary(1.587, 0)</expression>
+			<output type="decimal">2</output>
+		</test>
+		<test name="HighBoundaryDecimalNegative" version="1.4">
+			<expression>HighBoundary(-1.587, 8)</expression>
+			<output>-1.58650000</output>
+		</test>
+		<test name="HighBoundaryDecimalNegativePrecision2" version="1.4">
+			<expression>HighBoundary(-1.587, 2)</expression>
+			<output>-1.58</output>
+		</test>
+		<test name="HighBoundaryDecimalNegativePrecision0" version="1.4">
+			<expression>HighBoundary(-1.587, 0)</expression>
+			<output type="decimal">-1</output>
 		</test>
 	</group>
 	<group name="Log" version="1.4">
@@ -544,11 +573,15 @@
 		<capability code="date-and-time-operators"/>
 		<test name="LowBoundaryDecimal" version="1.4">
 			<expression>LowBoundary(1.587, 8)</expression>
-			<output>1.58700000</output>
+			<output>1.58650000</output>
 		</test>
 		<test name="LowBoundaryDateMonth" version="1.4">
 			<expression>LowBoundary(@2014, 6)</expression>
 			<output>@2014-01</output>
+		</test>
+		<test name="LowBoundaryDateNullPrecision" version="1.4">
+			<expression>LowBoundary(@2014, null)</expression>
+			<output>@2014-01-01</output>
 		</test>
 		<test name="LowBoundaryDateTimeMillisecond" version="1.4">
 			<expression>LowBoundary(@2014-01-01T08, 17)</expression>
@@ -564,7 +597,32 @@
 		</test>
 		<test name="LowBoundaryNullPrecision">
 			<expression>LowBoundary(1.58888, null)</expression>
-			<output>1.58888000</output>
+			<output>1.58887500</output>
+		</test>
+		<!-- A Decimal boundary is half a step either side of the last digit given, so 1.587 is from 1.5865 to 1.5875 -->
+		<test name="LowBoundaryDecimalPrecision6" version="1.4">
+			<expression>LowBoundary(1.587, 6)</expression>
+			<output>1.586500</output>
+		</test>
+		<test name="LowBoundaryDecimalPrecision2" version="1.4">
+			<expression>LowBoundary(1.587, 2)</expression>
+			<output>1.58</output>
+		</test>
+		<test name="LowBoundaryDecimalPrecision0" version="1.4">
+			<expression>LowBoundary(1.587, 0)</expression>
+			<output type="decimal">1</output>
+		</test>
+		<test name="LowBoundaryDecimalNegative" version="1.4">
+			<expression>LowBoundary(-1.587, 8)</expression>
+			<output>-1.58750000</output>
+		</test>
+		<test name="LowBoundaryDecimalNegativePrecision2" version="1.4">
+			<expression>LowBoundary(-1.587, 2)</expression>
+			<output>-1.59</output>
+		</test>
+		<test name="LowBoundaryDecimalNegativePrecision0" version="1.4">
+			<expression>LowBoundary(-1.587, 0)</expression>
+			<output type="decimal">-2</output>
 		</test>
 	</group>
 	<group name="Ln" version="1.4">
