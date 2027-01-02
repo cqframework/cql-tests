@@ -163,6 +163,12 @@
 			<expression>-Power(2,30)-Power(2,30)</expression>
 			<output type="decimal">-2147483648</output>
 		</test>
+		<test name="IntegerMinLiteral" version="1.0">
+			<capability code="literals"/>
+			<!-- The range of a literal directly after a minus sign is checked against the negative value: https://jira.hl7.org/browse/FHIR-60583 -->
+			<expression>-2147483648</expression>
+			<output>-2147483648</output>
+		</test>
 		<test name="Integer2Pow31ToInf1" version="1.0">
 			<capability code="literals"/>
 			<expression invalid="true">2147483649</expression>
