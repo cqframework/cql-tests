@@ -272,10 +272,16 @@
 	</group>
 	<group name="Collapse" version="1.0">
 		<capability code="interval-operators"/>
+		<!-- Interval(null, null) is an interval, not a null, so it is not excluded from the result -->
 		<test name="TestCollapseNull" version="1.0">
 			<capability code="interval-operators"/>
 			<expression>collapse {Interval(null, null)}</expression>
-			<output>{ }</output>
+			<output>{ Interval(null, null) }</output>
+		</test>
+		<test name="TestCollapseListWithNull" version="1.0">
+			<capability code="interval-operators"/>
+			<expression>collapse { Interval[1, 5], null }</expression>
+			<output>{ Interval[1, 5] }</output>
 		</test>
 		<test name="IntegerIntervalCollapse" version="1.0">
 			<capability code="interval-operators"/>
@@ -870,6 +876,17 @@
 		<test name="TestUnitIntervalExceptNull" version="1.0">
 		    <capability code="interval-operators"/>
 			<expression>Interval[1, 1] except Interval[1, 1]</expression>
+			<output>null</output>
+		</test>
+		<!-- Nothing is left when the second interval completely covers the first, so the result is null -->
+		<test name="IntegerIntervalExceptSelf" version="1.0">
+			<capability code="interval-operators"/>
+			<expression>Interval[1, 10] except Interval[1, 10]</expression>
+			<output>null</output>
+		</test>
+		<test name="IntegerIntervalExceptCovered" version="1.0">
+			<capability code="interval-operators"/>
+			<expression>Interval[3, 5] except Interval[1, 10]</expression>
 			<output>null</output>
 		</test>
 		<test name="IntegerIntervalExcept1to3" version="1.0">
